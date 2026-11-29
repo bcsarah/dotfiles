@@ -161,6 +161,7 @@ window-rule {
     match app-id="steam"
     match app-id="sh.ppy.osu"
     match app-id="org.vinegarhq.Sober"
+    match app-id="Albion Online Launcher"
     match app-id="Fightcade"
     open-on-workspace "3"
     open-maximized true
