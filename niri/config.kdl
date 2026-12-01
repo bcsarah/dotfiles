@@ -118,9 +118,8 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl --class=backlight set 10%-"; }
 
     // Printscreen
-    Print           { screenshot; }
-    Mod+Print       { screenshot-screen; }
-    Mod+Shift+Print { screenshot-window; }
+    Mod+P      { screenshot; }
+    Mod+Ctrl+P { screenshot-screen; }
 }
 
 
@@ -167,14 +166,15 @@ window-rule {
     open-maximized true
 }
 
-// Thunar
+// Pavucontrol
 window-rule {
     match app-id="pavucontrol"
     open-floating true
 }
 
-// Pavucontrol
+// Thunar
 window-rule {
     match title="File Operation Progress"
+    match title="Rename"
     open-floating true
 }
