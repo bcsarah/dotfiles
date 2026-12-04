@@ -1,18 +1,29 @@
 #! /bin/sh
+bspc monitor -d 1 2 3 4
 
-pgrep -x sxhkd > /dev/null || sxhkd &
+bspc config border_width        0
+bspc config window_gap          4
+bspc config split_ratio         0.5
+bspc config borderless_monocle  true
+bspc config gapless_monocle     true
+bspc config focus_follows_pointer true
 
-bspc monitor -d I II III IV V VI VII VIII IX X
 
-bspc config border_width         2
-bspc config window_gap          12
+# window rules
+bspc rule -a firefox desktop='^2' follow=on
+bspc rule -a '*:*:Picture-in-Picture' state=floating
 
-bspc config split_ratio          0.52
-bspc config borderless_monocle   true
-bspc config gapless_monocle      true
+bspc rule -a com.valvesoftware.Steam  desktop='^3' follow=on
+bspc rule -a sh.ppy.osu               desktop='^3' follow=on
+bspc rule -a org.vinegarhq.Sober      desktop='^3' follow=on
+bspc rule -a com.fightcade.Fightcade  desktop='^3' follow=on
+bspc rule -a net.clonehero.CloneHero  desktop='^3' follow=on
 
-bspc rule -a Gimp desktop='^8' state=floating follow=on
-bspc rule -a Chromium desktop='^2'
-bspc rule -a mplayer2 state=floating
-bspc rule -a Kupfer.py focus=on
-bspc rule -a Screenkey manage=off
+bspc rule -a '*:*:File Operation Progress' state=floating
+bspc rule -a '*:*:Rename'                  state=floating
+
+bspc rule -a pavucontrol state=floating center=on
+
+
+# autostart
+sxhkd &

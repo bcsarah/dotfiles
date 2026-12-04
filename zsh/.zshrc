@@ -22,6 +22,7 @@ source $ZSH/oh-my-zsh.sh
 
 
 # mini
+alias x='startx'
 alias r='ranger'
 alias v='nvim'
 alias vs='sudo nvim'

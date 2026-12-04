@@ -1,0 +1,63 @@
+
+# Main
+[window]
+dimensions = { columns = 120, lines = 35 }
+padding = { x = 4, y = 4 }
+dynamic_padding = false
+opacity = 0.98
+
+[font]
+size = 11.0
+
+[font.normal]
+family = "JetBrainsMono Nerd Font Mono"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font Mono"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font Mono"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font Mono"
+style = "Bold Italic"
+
+# Cursor
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+
+# Mouse
+[mouse]
+hide_when_typing = true
+
+# Colors
+[colors.primary]
+background = "#121212"
+foreground = "#f5f5f5"
+
+[colors.selection]
+background = "#b4b4b4"
+text = "#f5f5f5"
+
+[colors.normal]
+black = "#121212"
+red = "#B14242"
+green = "#D87C4A"
+yellow = "#E49A44"
+blue = "#4A8B8B"
+magenta = "#a7a7a7"
+cyan = "#b4b4b4"
+white = "#d5d5d5"
+
+[colors.bright]
+black = "#949494"
+red = "#B14242"
+green = "#D87C4A"
+yellow = "#E49A44"
+blue = "#4A8B8B"
+magenta = "#a7a7a7"
+cyan = "#b4b4b4"
+white = "#d5d5d5"
