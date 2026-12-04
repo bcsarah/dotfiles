@@ -21,7 +21,7 @@ input {
     keyboard {
         xkb {
             layout "us"
-            variant "altgr-intl"
+            variant "alt-intl"
         }
     }
 
@@ -63,7 +63,7 @@ binds {
     Mod+Z      { spawn "pavucontrol"; }
 
     Mod+Escape        { spawn "~/dotfiles/scripts/menu"; }
-    Mod+Shift+Escape  { spawn "~/dotfiles/scripts/power-menu"; }
+    Mod+Shift+Escape  { spawn "~/dotfiles/scripts/power"; }
     Mod+Shift+W       { spawn "~/dotfiles/scripts/wpp"; }
     Mod+N             { spawn "~/dotfiles/scripts/dev"; }
     Mod+O             { spawn "~/dotfiles/scripts/notes"; }
