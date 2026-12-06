@@ -2,13 +2,23 @@
 # git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions
 # git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting
 
+# prompt
+autoload -Uz vcs_info
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' unstagedstr '*'
+zstyle ':vcs_info:git:*' formats '%b%u'
+precmd() { vcs_info }
+
+PROMPT='%F{245}%~%f %F{203}${vcs_info_msg_0_}%f %F{203}»%f '
+
+
 # exports
 export ZSH="$HOME/.oh-my-zsh"
 export PATH="$HOME/.local/bin:$PATH"
 
-export EDITOR=nvim
-export VISUAL=nvim
-export TERMINAL="foot"
+export EDITOR="nvim"
+export VISUAL="nvim"
+export TERMINAL="alacritty"
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
@@ -16,8 +26,7 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
 
 # themes & plugins
-ZSH_THEME="af-magic"
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(zsh-autosuggestions zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 
 
@@ -90,7 +99,3 @@ alias ew='sudo emerge -qavuDN @world'
 alias eq='cat /var/lib/portage/world'
 alias erm='sudo emerge --depclean'
 alias vmake='sudo nvim/etc/portage/make.conf'
-
-
-# init
-fastfetch

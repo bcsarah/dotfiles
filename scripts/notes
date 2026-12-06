@@ -10,4 +10,4 @@ note=$(ls "$base/$dir" | grep ".md" | sed 's/\.md$//' | rofi -dmenu -p "notes")
 [ -z "$note" ] && exit 0
 
 file="$base/$dir/$note.md"
-foot -D $base -e nvim $file
+alacritty --working-directory $base -e nvim $file

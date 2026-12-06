@@ -7,6 +7,7 @@ bspc config split_ratio         0.5
 bspc config borderless_monocle  true
 bspc config gapless_monocle     true
 bspc config focus_follows_pointer true
+#bspc config pointer_follows_focus true
 
 
 # window rules
@@ -26,4 +27,14 @@ bspc rule -a pavucontrol state=floating center=on
 
 
 # autostart
+xinput set-prop "SYNA2BA6:00 06CB:CE2D Touchpad" "libinput Natural Scrolling Enabled" 1
+setxkbmap -layout us -variant alt-intl
+xsetroot -cursor_name left_ptr
+xset r rate 200 30
+
+xwallpaper --zoom ~/.wpp
+redshift -O 3500 -P
+syncthing --no-browser &
+dunst &
+picom &
 sxhkd &
