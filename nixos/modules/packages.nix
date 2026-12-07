@@ -37,35 +37,34 @@
         zip
         unzip
 
+        # Tools
         fastfetch
         tmux
-        htop
+        btop
         ranger
         cmus
         ncdu
 
 
         # Coding
-        clang-tools
         gcc
         gnumake
-
 
         # GUI
         firefox
         libreoffice
+        pavucontrol
         mpv
         imv
 
-
-        # i3wm
+        # WM
         alacritty
         pcmanfm
         rofi
-        picom
         dunst
-        pavucontrol
+        picom
 
+        # Xorg
         i3lock
         xwallpaper
         xclip

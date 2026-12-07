@@ -32,8 +32,8 @@
 
     # Network
     networking.networkmanager.enable = true;
-    networking.hostName = "nixos";
     networking.firewall.enable = true;
+    networking.hostName = "nixos";
 
 
     # Others
@@ -44,5 +44,5 @@
     #services.udev.packages = with pkgs; [ game-devices-udev-rules ];
     #hardware.uinput.enable = true;
 
-    environment.sessionVariables.QT_QPA_PLATFORMTHEME = "qt5ct";
+    #environment.sessionVariables.QT_QPA_PLATFORMTHEME = "qt5ct";
 }

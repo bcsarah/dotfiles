@@ -4,7 +4,6 @@
     imports = [
         ./hardware-configuration.nix
         ./modules/loader.nix
-        ./modules/locales.nix
         ./modules/users.nix
         ./modules/packages.nix
     ];
