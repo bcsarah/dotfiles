@@ -99,3 +99,11 @@ alias ew='sudo emerge -qavuDN @world'
 alias eq='cat /var/lib/portage/world'
 alias erm='sudo emerge --depclean'
 alias vmake='sudo nvim/etc/portage/make.conf'
+
+# xbps
+alias xi='sudo xbps-install'
+alias xr='sudo xbps-remove -R'
+alias xu='sudo xbps-install -Su'
+alias xs='xbps-query -Rs'
+alias xq='xbps-query -m'
+alias xrm='sudo xbps-remove -Oo'
