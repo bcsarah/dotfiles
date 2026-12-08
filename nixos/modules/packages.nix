@@ -6,7 +6,6 @@
     # Enables
     programs.neovim.enable = true;
     programs.fish.enable = true;
-    services.gvfs.enable = true;
 
     # Flatpak
     services.flatpak = {
@@ -65,7 +64,6 @@
         cmus
         ncdu
         lazygit
-        playerctl
 	    syncthing
         ffmpeg-full
         eyed3
@@ -73,21 +71,19 @@
         # Coding
         opencode
         python3
-        nodejs
         gcc
         gnumake
+        nodejs
         cargo
 
         # GUI
         firefox
-        libreoffice
         pavucontrol
         mpv
         imv
 
         # WM
         alacritty
-        pcmanfm
         dunst
         picom
         sxhkd
@@ -100,7 +96,6 @@
         })
 
         # Xorg
-        i3lock
         xwallpaper
         xclip
         maim

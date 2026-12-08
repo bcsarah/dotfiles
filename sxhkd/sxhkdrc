@@ -1,14 +1,18 @@
-# wm independent hotkeys
+# homerow
 super + {q, Return}
     alacritty
 
+super + w
+	bspc node -c
+    
 super + e
-    pcmanfm
+    alacritty -e ranger
 
 super + {r, shift + r}
     rofi -show {drun, run}
 
 
+# programs
 super + b
     firefox
 
@@ -25,6 +29,7 @@ super + z
     pavucontrol
 
 
+# scripts
 super + Escape
     ~/dotfiles/scripts/power
 
@@ -36,19 +41,6 @@ super + n
 
 super + o
     ~/dotfiles/scripts/notes
-
-
-
-################################################################################################################################
-
-
-
-# bspwm
-super + shift + {q, c}
-    {bspc wm -r, pkill -USR1 -x sxhkd}
-
-super + w
-	bspc node -c
 
 
 # window management
@@ -102,20 +94,13 @@ XF86AudioMute
 XF86AudioMicMute
     wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 
-XF86AudioPlay
-    playerctl play-pause
-
-XF86AudioStop
-    playerctl stop
-
-XF86AudioPrev
-    playerctl previous
-
-XF86AudioNext
-    playerctl next
-
 XF86MonBrightnessUp
     brightnessctl --class=backlight set +10%
 
 XF86MonBrightnessDown
     brightnessctl --class=backlight set 10%-
+
+
+# reload
+super + shift + {q, c}
+    {bspc wm -r, pkill -USR1 -x sxhkd}
