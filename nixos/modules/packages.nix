@@ -9,6 +9,8 @@
     programs.fish.enable = true;
     services.gvfs.enable = true;
 
+
+    # Flatpak
     services.flatpak.enable = true;
     xdg.portal = {
         enable = true;
@@ -58,6 +60,9 @@
 	    syncthing
 
         # Coding
+        opencode
+        python3
+        clang-tools
         gcc
         gnumake
 
@@ -80,7 +85,6 @@
                 rofi-calc 
             ];
         })
-
 
         # Xorg
         i3lock

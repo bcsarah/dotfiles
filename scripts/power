@@ -5,10 +5,10 @@ input=$(printf "poweroff\nreboot\nexit\nlock" | rofi -dmenu -p "power-menu")
 
 case "$input" in
     poweroff)
-        alacritty -e sudo poweroff
+        poweroff
         ;;
     reboot)
-        alacritty -e sudo reboot
+        reboot
         ;;
     exit)
         pkill bspwm

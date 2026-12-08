@@ -81,6 +81,7 @@ alias gua='git restore --staged .'
 
 # nix
 alias vnix='nvim ~/dotfiles/nixos/modules/packages.nix'
+alias cnix='cd ~/dotfiles/nixos/'
 alias nrs='sudo nixos-rebuild switch --flake ~/dotfiles/nixos#nixos'
 alias nrb='sudo nixos-rebuild boot --flake ~/dotfiles/nixos#nixos'
 alias nfu='cd ~/dotfiles/nixos; nix flake update; cd -'
