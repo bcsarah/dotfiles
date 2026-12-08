@@ -5,6 +5,21 @@
     home.homeDirectory = "/home/bcsarah";
     home.stateVersion = "26.11";
 
+    # User Dirs
+    xdg.userDirs = {
+        enable = true;
+        createDirectories = true;
+
+        desktop = null;
+        documents = "${config.home.homeDirectory}/docs";
+        download = "${config.home.homeDirectory}/downloads";
+        music = "${config.home.homeDirectory}/music";
+        pictures = "${config.home.homeDirectory}/images";
+        videos = "${config.home.homeDirectory}/videos";
+        projects = null;
+        templates = null;
+        publicShare = null;
+    };
 
     # Symbolic Links
     xdg.configFile = {

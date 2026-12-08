@@ -18,6 +18,7 @@
             "com.valvesoftware.Steam"
             "sh.ppy.osu"
             "org.vinegarhq.Sober"
+            "com.fightcade.Fightcade"
         ];
     };
 
@@ -68,11 +69,13 @@
         lazygit
         playerctl
 	    syncthing
+        ffmpeg-full
+        eyed3
 
         # Coding
         opencode
         python3
-        clang-tools
+        nodejs
         gcc
         gnumake
 

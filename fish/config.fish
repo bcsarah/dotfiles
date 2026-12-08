@@ -60,10 +60,9 @@ alias tree='tree -a -L 2'
 # new
 alias lg='lazygit'
 alias now='date "+%d/%m/%Y %H:%M:%S"'
-alias today='date "+%d/%m/%Y"'
-alias clock='date "+%H:%M:%S"'
 alias untar='tar -xvf'
-alias targz='tar -czvf'
+alias record='ffmpeg -f x11grab -framerate 60 -video_size 1366x768 -i :0 -f pulse -i default -c:v libx264 -preset ultrafast -c:a aac'
+alias camera='ffplay -f v4l2 /dev/video0 -vf hflip'
 
 # git
 alias ga='git add .'
