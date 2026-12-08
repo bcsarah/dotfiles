@@ -11,7 +11,16 @@
 
 
     # Flatpak
-    services.flatpak.enable = true;
+    services.flatpak = {
+        enable = true;
+
+        packages = [
+            "com.valvesoftware.Steam"
+            "sh.ppy.osu"
+            "org.vinegarhq.Sober"
+        ];
+    };
+
     xdg.portal = {
         enable = true;
         config.common.default = "*";
