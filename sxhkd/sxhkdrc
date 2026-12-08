@@ -31,9 +31,6 @@ super + Escape
 super + Tab
     ~/dotfiles/scripts/menu
 
-super + shift + w
-    ~/dotfiles/scripts/wpp
-
 super + n
     ~/dotfiles/scripts/dev
 
