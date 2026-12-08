@@ -57,6 +57,7 @@
         cmus
         ncdu
         lazygit
+        playerctl
 	    syncthing
 
         # Coding
@@ -78,6 +79,7 @@
         pcmanfm
         dunst
         picom
+        sxhkd
 
         (rofi.override {
             plugins = [
