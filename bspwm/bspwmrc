@@ -34,7 +34,6 @@ xset r rate 200 30
 
 xwallpaper --zoom ~/dotfiles/wpp.jpg
 redshift -O 3500 -P
-syncthing --no-browser &
 dunst &
 picom &
 sxhkd &

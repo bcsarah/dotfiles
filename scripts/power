@@ -1,6 +1,6 @@
 #!/bin/sh
 
-input=$(printf "poweroff\nreboot\nexit\nlock" | rofi -dmenu -p "power-menu")
+input=$(printf "poweroff\nreboot\nexit" | rofi -dmenu -p "power-menu")
 [ -z "$input" ] && exit 0
 
 case "$input" in
@@ -12,8 +12,5 @@ case "$input" in
         ;;
     exit)
         pkill bspwm
-        ;;
-    lock)
-        i3lock --color 1c1c1c
         ;;
 esac

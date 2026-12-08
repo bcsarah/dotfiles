@@ -6,6 +6,7 @@
     # Enables
     programs.neovim.enable = true;
     programs.fish.enable = true;
+    services.syncthing.enable = true;
 
     # Flatpak
     services.flatpak = {
@@ -64,9 +65,6 @@
         cmus
         ncdu
         lazygit
-	    syncthing
-        ffmpeg-full
-        eyed3
 
         # Coding
         opencode
