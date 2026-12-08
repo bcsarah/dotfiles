@@ -1,9 +1,7 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
-    # Bootloader / Kernel
-    boot.kernelPackages = pkgs.linuxPackages;
-
+    # Bootloader
     boot.loader = {
         efi.canTouchEfiVariables = true;
 
@@ -16,11 +14,10 @@
         };
     };
 
+    # Kernel
+    boot.kernelPackages = pkgs.linuxPackages;
 
     # Audio
-    services.pulseaudio.enable = false;
-    security.rtkit.enable = true;
-
     services.pipewire = {
         enable = true;
         alsa.enable = true;
@@ -29,20 +26,19 @@
         # jack.enable = true;
     };
 
+    services.pulseaudio.enable = false;
+    security.rtkit.enable = true;
 
     # Network
     networking.networkmanager.enable = true;
     networking.firewall.enable = true;
     networking.hostName = "nixos";
 
+    # Games
+    services.udev.packages = with pkgs; [ game-devices-udev-rules ];
+    hardware.uinput.enable = true;
 
     # Others
     nix.settings.warn-dirty = false;
     hardware.bluetooth.enable = true;
-    #zramSwap.enable = true;
-
-    services.udev.packages = with pkgs; [ game-devices-udev-rules ];
-    hardware.uinput.enable = true;
-
-    #environment.sessionVariables.QT_QPA_PLATFORMTHEME = "qt5ct";
 }

@@ -1,22 +1,19 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
     # Users
-    users.users.bcsarah = {	# i :3
+    users.users.bcsarah = {	 # i :3
         isNormalUser = true;
         description = "Better Call Sarah";
         extraGroups = [ "networkmanager" "wheel" ];
         shell = pkgs.fish;
     };
 
-    users.defaultUserShell = pkgs.fish;
-
-
     # Locales
     time.timeZone = "America/Maceio";
     time.hardwareClockInLocalTime = true;
 
-    i18n.defaultLocale = "en_US.UTF-8";
+    i18n.defaultLocale = "pt_BR.UTF-8";
     console.keyMap = "us-intl";
 
     i18n.extraLocaleSettings = {

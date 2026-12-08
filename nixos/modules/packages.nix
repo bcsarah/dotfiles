@@ -1,14 +1,12 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
     nixpkgs.config.allowUnfree = true;
-
 
     # Enables
     programs.neovim.enable = true;
     programs.fish.enable = true;
     services.gvfs.enable = true;
-
 
     # Flatpak
     services.flatpak = {
@@ -22,6 +20,7 @@
         ];
     };
 
+    # XDG Portal
     xdg.portal = {
         enable = true;
         config.common.default = "*";
@@ -31,10 +30,10 @@
         ];
     };
 
-
-    # Display Manager / Window Manager
+    # Display Manager
     services.displayManager.ly.enable = true;
 
+    # X
     services.xserver = {
         enable = true;
         xkb = {
@@ -44,7 +43,6 @@
 
         windowManager.bspwm.enable = true;
     };
-
 
     # Packages
     environment.systemPackages = with pkgs; [
@@ -78,6 +76,7 @@
         nodejs
         gcc
         gnumake
+        cargo
 
         # GUI
         firefox
@@ -111,6 +110,7 @@
         # Icons
         papirus-icon-theme
         adw-gtk3
+        google-cursor
         nwg-look
     ];
 
