@@ -6,10 +6,10 @@
         isNormalUser = true;
         description = "Better Call Sarah";
         extraGroups = [ "networkmanager" "wheel" ];
-        shell = pkgs.zsh;
+        shell = pkgs.fish;
     };
 
-    users.defaultUserShell = pkgs.zsh;
+    users.defaultUserShell = pkgs.fish;
 
 
     # Locales

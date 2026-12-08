@@ -2,7 +2,7 @@
 
 {
     # Bootloader / Kernel
-    boot.kernelPackages = pkgs.linuxPackages_zen;
+    boot.kernelPackages = pkgs.linuxPackages;
 
     boot.loader = {
         efi.canTouchEfiVariables = true;
@@ -11,7 +11,7 @@
             enable = true;
             device = "nodev";
             efiSupport = true;
-            useOSProber = true;
+            #useOSProber = true;
             configurationLimit = 5;
         };
     };

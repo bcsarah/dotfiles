@@ -1,0 +1,116 @@
+set -gx PATH "$HOME/.local/bin" $PATH
+
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+set -gx TERMINAL alacritty
+
+set -gx XDG_CONFIG_HOME "$HOME/.config"
+set -gx XDG_CACHE_HOME "$HOME/.cache"
+set -gx XDG_DATA_HOME "$HOME/.local/share"
+set -gx XDG_STATE_HOME "$HOME/.local/state"
+
+
+# prompt
+set -g __fish_git_prompt_showdirtystate 1
+set -g __fish_git_prompt_char_dirtystate '*'
+set -g __fish_git_prompt_char_stagedstate '+'
+set -g __fish_git_prompt_char_stateseparator ''
+set -g __fish_git_prompt_showuntrackedfiles 0
+set -g __fish_git_prompt_showupstream none
+
+function fish_prompt
+    set_color 949494
+    printf '%s' (prompt_pwd)
+
+    set_color C45151
+    printf '%s' (fish_vcs_prompt)
+
+    set_color B14242
+    printf ' » '
+
+    set_color normal
+end
+
+function fish_greeting
+end
+
+
+# mini
+alias x='startx'
+alias r='ranger'
+alias v='nvim'
+alias vs='sudo nvim'
+
+# existing
+alias doas='sudo'
+alias vi='nvim'
+alias vim='nvim'
+alias ls='ls --color=auto'
+alias la='ls -lah'
+alias ln='ln -sfnv'
+alias cat='bat --plain --no-paging'
+alias bat='bat --plain --no-paging'
+alias ping='ping -c 3'
+alias df='df -h'
+alias du='du -sh'
+alias free='free -h'
+alias psg='ps aux | grep -i'
+alias tree='tree -a -L 2'
+
+# new
+alias lg='lazygit'
+alias now='date "+%d/%m/%Y %H:%M:%S"'
+alias today='date "+%d/%m/%Y"'
+alias clock='date "+%H:%M:%S"'
+alias untar='tar -xvf'
+alias targz='tar -czvf'
+
+# git
+alias ga='git add .'
+alias gs='git status --short --branch'
+alias gc='git commit -m'
+alias gp='git push'
+alias gP='git pull'
+alias gl='git log --all --oneline --graph'
+alias gd='git diff --staged'
+alias gcl='git clone'
+alias gsd='git switch --detach'
+alias gsm='git switch master'
+alias gdu='git checkout -- .'
+alias gua='git restore --staged .'
+
+# nix
+alias vnix='nvim ~/dotfiles/nixos/modules/packages.nix'
+alias nrs='sudo nixos-rebuild switch --flake ~/dotfiles/nixos#nixos'
+alias nrb='sudo nixos-rebuild boot --flake ~/dotfiles/nixos#nixos'
+alias nfu='cd ~/dotfiles/nixos; nix flake update; cd -'
+alias ncg='sudo nix-collect-garbage -d'
+
+# pacman
+alias pi='sudo pacman -S'
+alias pr='sudo pacman -Rns'
+alias pu='sudo pacman -Syu'
+alias ps='pacman -Ss'
+alias pq='pacman -Qe'
+alias prm='sudo pacman -Rns $(pacman -Qtdq)'
+
+# portage
+alias ec='sudo emerge -qav'
+alias er='sudo emerge -qavC'
+alias es='emerge -s'
+alias eS='emerge -S'
+alias eu='sudo emerge --sync'
+alias ep='emerge -pvuDN @world'
+alias ew='sudo emerge -qavuDN @world'
+alias eq='cat /var/lib/portage/world'
+alias erm='sudo emerge --depclean'
+alias vmake='sudo nvim /etc/portage/make.conf'
+
+# xbps
+alias xi='sudo xbps-install'
+alias xr='sudo xbps-remove -R'
+alias xu='sudo xbps-install -Su'
+alias xs='xbps-query -Rs'
+alias xq='xbps-query -m'
+alias xrm='sudo xbps-remove -Oo'
+

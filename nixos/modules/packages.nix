@@ -6,8 +6,18 @@
 
     # Enables
     programs.neovim.enable = true;
-    programs.zsh.enable = true;
+    programs.fish.enable = true;
     services.gvfs.enable = true;
+
+    services.flatpak.enable = true;
+    xdg.portal = {
+        enable = true;
+        config.common.default = "*";
+
+        extraPortals = with pkgs; [
+            xdg-desktop-portal-gtk
+        ];
+    };
 
 
     # Display Manager / Window Manager
@@ -44,7 +54,8 @@
         ranger
         cmus
         ncdu
-
+        lazygit
+	    syncthing
 
         # Coding
         gcc
@@ -60,9 +71,16 @@
         # WM
         alacritty
         pcmanfm
-        rofi
         dunst
         picom
+
+        (rofi.override {
+            plugins = [
+                rofi-emoji
+                rofi-calc 
+            ];
+        })
+
 
         # Xorg
         i3lock
@@ -71,7 +89,6 @@
         maim
         redshift
         brightnessctl
-
 
         # Icons
         papirus-icon-theme
