@@ -2,7 +2,7 @@ configuration {
     modi: "drun,run,window,ssh,combi,emoji,calc";
     show-icons: true;
     icon-theme: "Papirus-Dark";
-    terminal: "alacritty";
+    terminal: "kitty";
     font: "JetBrainsMono Nerd Font 11";
 
     drun-display-format: "{name}";

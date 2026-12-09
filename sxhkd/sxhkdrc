@@ -1,12 +1,12 @@
 # homerow
 super + {q, Return}
-    alacritty
+    kitty
 
 super + w
 	bspc node -c
     
 super + e
-    alacritty -e ranger
+    kitty -e ranger
 
 super + {r, shift + r}
     rofi -show {drun, run}
@@ -17,7 +17,7 @@ super + b
     firefox
 
 super + s
-    alacritty -e cmus
+    kitty -e cmus
 
 super + period
     rofi -show emoji

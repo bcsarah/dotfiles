@@ -6,7 +6,7 @@ let
     createSymlink = path: config.lib.file.mkOutOfStoreSymlink path;
 
     configs = [
-        "alacritty"
+        "kitty"
         "bspwm"
         "sxhkd"
         "rofi"
@@ -39,6 +39,34 @@ in
         projects    = null;
         templates   = null;
         publicShare = null;
+    };
+
+    # Default Applicattions
+    xdg.desktopEntries.ranger = {
+        name = "Ranger";
+        exec = "alacritty -e ranger %U";
+        terminal = false;
+        icon = "utilities-terminal";
+        categories = [ "System" "FileManager" ];
+        mimeType = [ "inode/directory" ];
+    };
+
+    xdg.mimeApps = {
+        enable = true;
+
+        defaultApplications = {
+            "text/html"              = "firefox.desktop";
+            "x-scheme-handler/http"  = "firefox.desktop";
+            "x-scheme-handler/https" = "firefox.desktop";
+            "inode/directory"        = "ranger.desktop";
+            "image/png"              = "imv.desktop";
+            "image/jpeg"             = "imv.desktop";
+            "image/webp"             = "imv.desktop";
+            "image/gif"              = "imv.desktop";
+            "video/*"                = "mpv.desktop";
+            "audio/*"                = "mpv.desktop";
+            "application/pdf"        = "firefox.desktop";
+        };
     };
 
     # Config Files
@@ -81,7 +109,7 @@ in
         firefox pavucontrol mpv imv
 
         # WM
-        alacritty dunst picom sxhkd
+        kitty dunst picom sxhkd
 
         # Rofi
         (rofi.override {

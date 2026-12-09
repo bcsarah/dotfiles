@@ -6,4 +6,4 @@ base="$HOME/$dev"
 dir=$(ls $base | rofi -dmenu -p "projects")
 [ -z "$dir" ] && exit 0
 
-alacritty -e tmux new-session -c $base/$dir
+kitty -e tmux new-session -c $base/$dir

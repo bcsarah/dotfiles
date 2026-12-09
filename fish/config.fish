@@ -2,7 +2,7 @@ set -gx PATH "$HOME/.local/bin" $PATH
 
 set -gx EDITOR nvim
 set -gx VISUAL nvim
-set -gx TERMINAL alacritty
+set -gx TERMINAL kitty
 
 set -gx XDG_CONFIG_HOME "$HOME/.config"
 set -gx XDG_CACHE_HOME "$HOME/.cache"

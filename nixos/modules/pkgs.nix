@@ -36,6 +36,7 @@
             variant = "intl";
         };
 
+        excludePackages = with pkgs; [ xterm ];
         windowManager.bspwm.enable = true;
     };
 
