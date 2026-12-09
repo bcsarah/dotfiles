@@ -49,6 +49,15 @@ in
         }) configs
     );
 
+    # GTK
+    gtk = {
+        enable = true;
+        theme.name = "adw-gtk3-dark";
+        iconTheme.name = "Papirus-Dark";
+        cursorTheme.name = "GoogleDot-Black";
+        font.name = "JetBrainsMono Nerd Font Regular";
+    };
+
     # Programs & Packages
     programs.git = {
         enable = true;
@@ -83,6 +92,6 @@ in
         xwallpaper xclip maim redshift brightnessctl
 
         # Icons
-        papirus-icon-theme adw-gtk3 google-cursor nwg-look
+        papirus-icon-theme adw-gtk3 google-cursor
     ];
 }

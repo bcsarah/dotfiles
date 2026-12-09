@@ -9,7 +9,7 @@
         };
     };
 
-    outputs = inputs@{ nixpkgs, home-manager, nix-flatpak, ... }: {
+    outputs = { nixpkgs, home-manager, nix-flatpak, ... }: {
         nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
 

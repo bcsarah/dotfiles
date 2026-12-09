@@ -7,6 +7,7 @@
     services.syncthing.enable = true;
     programs.fish.enable = true;
     programs.neovim.enable = true;
+    programs.dconf.enable = true;
 
     # Flatpak
     services.flatpak = {
