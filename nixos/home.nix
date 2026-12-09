@@ -84,6 +84,7 @@ in
         iconTheme.name = "Papirus-Dark";
         cursorTheme.name = "GoogleDot-Black";
         font.name = "JetBrainsMono Nerd Font Regular";
+        font.size = 12;
     };
 
     # Programs & Packages
