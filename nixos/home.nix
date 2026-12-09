@@ -101,7 +101,7 @@ in
         wget bat tree fzf ripgrep zip unzip
         
         # Tools
-        fastfetch tmux btop ranger cmus ncdu lazygit syncthing
+        fastfetch tmux btop ranger cmus ncdu lazygit bluetui syncthing
 
         # Coding
         opencode python3 gcc gnumake nodejs cargo
@@ -110,7 +110,7 @@ in
         firefox pavucontrol mpv imv
 
         # WM
-        kitty dunst picom sxhkd
+        kitty dunst brightnessctl
 
         # Rofi
         (rofi.override {
@@ -118,7 +118,10 @@ in
         })
 
         # Xorg
-        xwallpaper xclip maim redshift brightnessctl
+        i3lock xwallpaper xclip picom maim redshift #ffmpeg-full
+
+        # Wayland
+        #swaylock swaybg wl-clipboard wlsunset wl-xsatellite wf-recorder
 
         # Icons
         papirus-icon-theme adw-gtk3 google-cursor

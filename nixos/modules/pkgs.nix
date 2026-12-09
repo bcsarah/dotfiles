@@ -4,6 +4,7 @@
     nixpkgs.config.allowUnfree = true;
 
     # Services & Programs
+    security.pam.services.i3lock.enable = true;
     programs.fish.enable = true;
     programs.neovim.enable = true;
     programs.dconf.enable = true;
