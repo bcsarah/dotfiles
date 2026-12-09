@@ -4,7 +4,6 @@
     nixpkgs.config.allowUnfree = true;
 
     # Services & Programs
-    services.syncthing.enable = true;
     programs.fish.enable = true;
     programs.neovim.enable = true;
     programs.dconf.enable = true;

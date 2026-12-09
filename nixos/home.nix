@@ -44,7 +44,7 @@ in
     # Default Applicattions
     xdg.desktopEntries.ranger = {
         name = "Ranger";
-        exec = "alacritty -e ranger %U";
+        exec = "kitty -e ranger %U";
         terminal = false;
         icon = "utilities-terminal";
         categories = [ "System" "FileManager" ];
@@ -101,7 +101,7 @@ in
         wget bat tree fzf ripgrep zip unzip
         
         # Tools
-        fastfetch tmux btop ranger cmus ncdu lazygit
+        fastfetch tmux btop ranger cmus ncdu lazygit syncthing
 
         # Coding
         opencode python3 gcc gnumake nodejs cargo
