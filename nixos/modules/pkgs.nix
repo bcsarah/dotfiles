@@ -1,0 +1,51 @@
+{ pkgs, ... }:
+
+{
+    nixpkgs.config.allowUnfree = true;
+
+    # Services & Programs
+    services.syncthing.enable = true;
+    programs.fish.enable = true;
+    programs.neovim.enable = true;
+
+    # Flatpak
+    services.flatpak = {
+        enable = true;
+        packages = [
+            "com.valvesoftware.Steam"
+            "sh.ppy.osu"
+            "org.vinegarhq.Sober"
+            "com.fightcade.Fightcade"
+        ];
+    };
+
+    # XDG Portal
+    xdg.portal = {
+        enable = true;
+        config.common.default = "*";
+        extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
+    };
+
+    # WM / DM
+    services.displayManager.ly.enable = true;
+    services.xserver = {
+        enable = true;
+        xkb = {
+            layout = "us";
+            variant = "intl";
+        };
+
+        windowManager.bspwm.enable = true;
+    };
+
+    # Environment Packages
+    environment.systemPackages = with pkgs; [ ];
+
+    # Fonts
+    fonts.packages = with pkgs; [
+        noto-fonts-cjk-sans
+        nerd-fonts.jetbrains-mono
+        noto-fonts-color-emoji
+        corefonts
+    ];
+}

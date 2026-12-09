@@ -58,6 +58,7 @@ alias psg='ps aux | grep -i'
 alias tree='tree -a -L 2'
 
 # new
+alias ff='fastfetch'
 alias lg='lazygit'
 alias now='date "+%d/%m/%Y %H:%M:%S"'
 alias untar='tar -xvf'
@@ -80,7 +81,7 @@ alias gua='git restore --staged .'
 
 # nix
 alias vnix='nvim ~/dotfiles/nixos/home.nix'
-alias vpkgs='nvim ~/dotfiles/nixos/modules/packages.nix'
+alias vpkgs='nvim ~/dotfiles/nixos/modules/pkgs.nix'
 alias cnix='cd ~/dotfiles/nixos/'
 alias nrs='sudo nixos-rebuild switch --flake ~/dotfiles/nixos#nixos'
 alias nrb='sudo nixos-rebuild boot --flake ~/dotfiles/nixos#nixos'
