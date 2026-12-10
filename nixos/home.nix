@@ -118,7 +118,7 @@ in
         })
 
         # Xorg
-        i3lock xss-lock xwallpaper xclip picom maim redshift #ffmpeg-full
+        i3lock xss-lock xidlehook xwallpaper xclip picom maim redshift #ffmpeg-full
 
         # Wayland
         #swaylock swaybg wl-clipboard wlsunset wl-xsatellite wf-recorder
