@@ -28,6 +28,7 @@ bspc rule -a pavucontrol state=floating center=on
 
 # autostart
 xinput set-prop "SYNA2BA6:00 06CB:CE2D Touchpad" "libinput Natural Scrolling Enabled" 1
+xss-lock --transfer-sleep-lock -- i3lock --nofork
 setxkbmap -layout us -variant alt-intl
 xsetroot -cursor_name left_ptr
 xset r rate 200 30
