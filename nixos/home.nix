@@ -18,6 +18,20 @@ let
         "ranger"
         "fastfetch"
     ];
+
+    hiddenDesktops = {
+        btop = "btop";
+        nvim = "Neovim";
+        ranger = "Ranger";
+        redshift = "Redshift";
+        redshift-gtk = "Redshift GTK";
+        rofi = "Rofi";
+        rofi-theme-selector = "Rofi Theme Selector";
+        mpv = "mpv";
+        nixos-manual = "NixOS Manual";
+        syncthing-ui = "Syncthing Web UI";
+        "org.pulseaudio.pavucontrol" = "Volume Control";
+    };
 in
 
 {
@@ -42,15 +56,6 @@ in
     };
 
     # Default Applicattions
-    xdg.desktopEntries.ranger = {
-        name = "Ranger";
-        exec = "kitty -e ranger %U";
-        terminal = false;
-        icon = "utilities-terminal";
-        categories = [ "System" "FileManager" ];
-        mimeType = [ "inode/directory" ];
-    };
-
     xdg.mimeApps = {
         enable = true;
 
@@ -76,6 +81,17 @@ in
             value.source = createSymlink "${dotfiles}/${name}";
         }) configs
     );
+
+    # Hide .desktops
+    xdg.dataFile = pkgs.lib.mapAttrs' (name: appName: {
+        name = "applications/${name}.desktop";
+        value.text = ''
+            [Desktop Entry]
+            Type=Application
+            Name=${appName}
+            Hidden=true
+        '';
+    }) hiddenDesktops;
 
     # GTK
     gtk = {

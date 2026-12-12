@@ -41,7 +41,10 @@
     };
 
     # Environment Packages
-    environment.systemPackages = with pkgs; [ ];
+    environment.systemPackages = with pkgs; [
+        evtest
+        usbutils
+    ];
 
     # Fonts
     fonts.packages = with pkgs; [
