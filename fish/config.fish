@@ -116,3 +116,5 @@ alias ncg='sudo nix-collect-garbage -d'
 #alias xq='xbps-query -m'
 #alias xrm='sudo xbps-remove -Oo'
 
+# init
+fastfetch

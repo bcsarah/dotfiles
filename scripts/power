@@ -1,19 +1,35 @@
 #!/bin/sh
 
-input=$(printf "poweroff\nreboot\nexit\nlock" | rofi -dmenu -p "power-menu")
+uptime=$(awk '{
+    s = int($1)
+    d = int(s / 86400)
+    h = int(s % 86400 / 3600)
+    m = int(s % 3600 / 60)
+
+    if (d > 0) printf "%d days, %dh %dm", d, h, m
+    else if (h > 0) printf "%dh %dm", h, m
+    else printf "%dm", m
+}' /proc/uptime)
+
+options="lock\nexit\nsuspend\nreboot\npoweroff"
+
+input=$(printf "$options" | rofi -dmenu -p "up: $uptime")
 [ -z "$input" ] && exit 0
 
 case "$input" in
-    poweroff)
-        poweroff
-        ;;
-    reboot)
-        reboot
-        ;;
-    exit)
-        pkill bspwm
-        ;;
     lock)
         i3lock --color 1c1c1c
+        ;;
+    exit)
+        bspc quit
+        ;;
+    suspend)
+        systemctl suspend
+        ;;
+    reboot)
+        systemctl reboot
+        ;;
+    poweroff)
+        systemctl poweroff
         ;;
 esac
