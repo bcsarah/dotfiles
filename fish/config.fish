@@ -63,6 +63,7 @@ alias now='date "+%d/%m/%Y %H:%M:%S"'
 alias untar='tar -xvf'
 alias record='ffmpeg -f x11grab -framerate 60 -video_size 1366x768 -i :0 -f pulse -i default -c:v libx264 -preset ultrafast -c:a aac'
 alias camera='ffplay -f v4l2 /dev/video0 -vf hflip'
+alias mount-pendrive='sudo mount -o uid=$(id -u),gid=$(id -g) /dev/sda1 /mnt'
 
 # git
 alias ga='git add .'

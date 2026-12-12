@@ -1,9 +1,14 @@
 #!/bin/sh
 
-dev="dev" # change this if your projects folder is different
+dev="dev"
 base="$HOME/$dev"
 
-dir=$(ls $base | rofi -dmenu -p "projects")
-[ -z "$dir" ] && exit 0
+dir=$(printf "%s\n" "dotfiles" "$(ls $base)" | rofi -dmenu -p "projects")
 
-kitty -e tmux new-session -c $base/$dir
+if [ -z "$dir" ]; then
+    exit 0
+elif [ $dir = "dotfiles" ]; then
+    kitty -e fish -c 'cd $HOME/dotfiles && ranger $HOME/$dir; exec fish'
+else
+    kitty -e tmux new-session -c $base/$dir
+fi

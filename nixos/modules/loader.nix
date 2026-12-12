@@ -32,8 +32,14 @@
 
     # Network
     networking.networkmanager.enable = true;
-    networking.firewall.enable = true;
     networking.hostName = "nixos";
+
+    # Firewall
+    networking.firewall = {
+        enable = true;
+        allowedTCPPorts = [ 53317 ];
+        allowedUDPPorts = [ 53317 ];
+    };
 
     # Games
     services.udev.packages = with pkgs; [ game-devices-udev-rules ];

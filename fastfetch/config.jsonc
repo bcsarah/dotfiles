@@ -4,7 +4,7 @@
   "logo": {
     "type": "small",
     "padding": {
-      "top": 2,
+      "top": 1,
       "left": 3
     }
   },
@@ -20,7 +20,7 @@
 
     { "type": "os",       "key": "" },
     { "type": "kernel",   "key": "󰇺" },
-    { "type": "packages", "key": "󰏖" },
+    //{ "type": "packages", "key": "󰏖" },
     { "type": "command",  "key": "󰥔", "text": "birth=$(stat -c %W /); now=$(date +%s); echo $(((now - birth) / 86400)) days" },
 
     "break",
