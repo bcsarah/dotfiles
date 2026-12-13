@@ -1,7 +1,9 @@
 return {
-    -- git
-    { 'tpope/vim-fugitive' },
-    { 'lewis6991/gitsigns.nvim' },
+    -- oneliners
+    { "tpope/vim-fugitive" },
+    { "alvan/vim-closetag" },
+    { "tpope/vim-surround" },
+    { "numToStr/Comment.nvim" },
 
     -- ranger
     {
@@ -17,23 +19,35 @@ return {
         end,
     },
 
-    -- css colors
-    {
-        'brenoprata10/nvim-highlight-colors',
-        config = function()
-            require('nvim-highlight-colors').setup({})
-        end
-    },
-    
     -- autopairs
     {
-        'windwp/nvim-autopairs',
+        "windwp/nvim-autopairs",
         event = "InsertEnter",
         config = true
     },
 
-    -- autoclose
+    -- lazygit
     {
-        "alvan/vim-closetag"
+        "kdheepak/lazygit.nvim",
+        lazy = true,
+        cmd = {
+            "LazyGit",
+            "LazyGitConfig",
+            "LazyGitCurrentFile",
+            "LazyGitFilter",
+            "LazyGitFilterCurrentFile",
+        },
+        dependencies = { "nvim-lua/plenary.nvim", },
+        keys = { { "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" } }
+    },
+
+    -- treesj
+    {
+        'Wansmer/treesj',
+        keys = { '<space>m', '<space>j', '<space>s' },
+        dependencies = { 'nvim-treesitter/nvim-treesitter' }, -- if you install parsers with `nvim-treesitter`
+        config = function()
+            require('treesj').setup()
+        end,
     },
 }

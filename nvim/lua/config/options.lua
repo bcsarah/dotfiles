@@ -1,4 +1,5 @@
 vim.opt.clipboard = "unnamedplus"
+require("vim._core.ui2").enable({})
 
 vim.opt.number = true
 vim.opt.relativenumber = true

@@ -1,5 +1,6 @@
 return {
-    { -- markdown render
+    -- markdown render
+    {
         "MeanderingProgrammer/render-markdown.nvim",
         dependencies = {
             "nvim-treesitter/nvim-treesitter",
@@ -7,8 +8,9 @@ return {
         },
         opts = {},
     },
-
-    { -- markdown
+ 
+    -- markdown
+    {
         "tadmccorkle/markdown.nvim",
         ft = "markdown",
         opts = {},
