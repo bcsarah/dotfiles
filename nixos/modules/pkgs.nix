@@ -34,6 +34,7 @@
         xkb = {
             layout = "us";
             variant = "intl";
+            options = "caps:escape";
         };
 
         excludePackages = with pkgs; [ xterm ];

@@ -39,6 +39,7 @@ end
 # mini
 alias x="startx"
 alias r="ranger"
+alias t="tmux"
 alias v="nvim"
 alias vs="sudo nvim"
 
