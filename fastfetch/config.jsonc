@@ -4,7 +4,7 @@
     "logo": {
         "type": "small",
         "padding": {
-            "top": 2,
+            "top": 1,
             "left": 3
         }
     },
@@ -23,16 +23,13 @@
 
         "break",
 
-        { "type": "os",       "key": "os    ", "format": "{name} {version}"},
-        { "type": "kernel",   "key": "kernel" },
-        { "type": "packages", "key": "pkgs  ", "format": "{all}" },
-        { "type": "command",  "key": "age   ", "text": "birth=$(stat -c %W /); if [ \"$birth\" -gt 0 ]; then echo $((( $(date +%s) - birth ) / 86400)) days; else echo 'unknown'; fi" },
-
-        "break",
-
-        { "type": "disk",    "key": "disk  ", "folders": ["/"], "format": "{size-used} / {size-total}" },
-        { "type": "command", "key": "mem   ", "text": "free -m | awk '/Mem:/ {printf \"%.0f MB / %.0f MB\", $3, $2}'" },
-        { "type": "wm",      "key": "wm    " },
+        { "type": "os",       "key": "os  ", "format": "{name} {version}"},
+        { "type": "kernel",   "key": "ker " },
+        { "type": "packages", "key": "pkg ", "format": "{all}" },
+        { "type": "command",  "key": "age ", "text": "birth=$(stat -c %W /); if [ \"$birth\" -gt 0 ]; then echo $((( $(date +%s) - birth ) / 86400)) days; else echo 'unknown'; fi" },
+        { "type": "wm",       "key": "wm  " },
+        { "type": "shell",    "key": "sh  " },
+        { "type": "command",  "key": "mem ", "text": "free -m | awk '/Mem:/ {printf \"%.0f MB / %.0f MB\", $3, $2}'" },
 
         "break"
     ]

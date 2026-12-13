@@ -123,7 +123,7 @@ in
         opencode python3 gcc gnumake nodejs cargo
 
         # GUI
-        firefox pavucontrol mpv imv localsend
+        firefox pavucontrol mpv imv localsend 
 
         # WM
         kitty dunst brightnessctl
