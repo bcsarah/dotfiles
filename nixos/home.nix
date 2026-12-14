@@ -126,7 +126,7 @@ in
         firefox pavucontrol mpv imv localsend 
 
         # WM
-        kitty dunst brightnessctl
+        kitty dunst brightnessctl libnotify
 
         # Rofi
         (rofi.override {
