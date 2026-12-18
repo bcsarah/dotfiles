@@ -2,7 +2,7 @@
 bspc monitor -d 1 2 3 4
 
 bspc config border_width        0
-bspc config window_gap          4
+bspc config window_gap          8
 bspc config split_ratio         0.5
 bspc config borderless_monocle  true
 bspc config gapless_monocle     true
@@ -11,6 +11,8 @@ bspc config pointer_follows_focus true
 
 
 # window rules
+bspc rule -a kitty desktop='^1' follow=on
+
 bspc rule -a firefox desktop='^2' follow=on
 bspc rule -a '*:*:Picture-in-Picture' state=floating
 
@@ -29,14 +31,17 @@ bspc rule -a pavucontrol state=floating center=on
 # autostart
 xinput set-prop "SYNA2BA6:00 06CB:CE2D Touchpad" "libinput Natural Scrolling Enabled" 1
 setxkbmap -layout us -variant alt-intl
-xsetroot -cursor_name left_ptr
 xset r rate 200 30
+
+export XCURSOR_THEME="GoogleDot-Black"
+export XCURSOR_SIZE=12
+xsetroot -cursor_name left_ptr
 
 xss-lock --transfer-sleep-lock -- i3lock -c 1c1c1c --nofork &
 xidlehook --not-when-fullscreen --not-when-audio --timer 600 'i3lock -c 1c1c1c' '' &
 
 xwallpaper --zoom ~/dotfiles/wpp.jpg
-redshift -O 3500 -P
+redshift -O 3000 -P
 dunst &
 picom &
 sxhkd &

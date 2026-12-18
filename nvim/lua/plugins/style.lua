@@ -1,14 +1,31 @@
 return {
     -- theme
     {
-        "ficd0/ashen.nvim",
+        "catppuccin/nvim",
+        name = "catppuccin",
         priority = 1000,
-        config = function()
-            vim.cmd.colorscheme("ashen")
 
-            vim.api.nvim_set_hl(0, "SignColumn", {
-                bg = "#121212",
+        config = function()
+            require("catppuccin").setup({
+                flavour = "mocha",
+                transparent_background = false,
+                show_end_of_buffer = false,
+                term_colors = true,
+
+                integrations = {
+                    treesitter = true,
+                    native_lsp = {
+                        enabled = true,
+                    },
+                    telescope = true,
+                    cmp = true,
+                    gitsigns = true,
+                    nvimtree = true,
+                    which_key = true,
+                },
             })
+
+            vim.cmd.colorscheme("catppuccin")
         end,
     },
 

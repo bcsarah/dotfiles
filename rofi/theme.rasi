@@ -1,16 +1,16 @@
 * {
-    bg: #1c1c1c;
-    bg-alt: #353535;
-    fg: #d4cfc4;
-    fg-alt: #888888;
+    bg: #1e1e2e;
+    bg-alt: #313244;
+    fg: #cdd6f4;
+    fg-alt: #6c7086;
 
-    red: #a62b2b;
-    orange: #c58b49;
-    yellow: #f0a35c;
-    blue: #7293a5;
-    aqua: #83a598;
-    purple: #8c697c;
-    gray: #4d4d4d;
+    red: #cba6f7;
+    orange: #fab387;
+    yellow: #f9e2af;
+    blue: #89b4fa;
+    aqua: #94e2d5;
+    purple: #cba6f7;
+    gray: #585b70;
 
     background-color: @bg;
     text-color: @fg;
@@ -18,13 +18,13 @@
     separatorcolor: @bg-alt;
 
     selected-normal-background: @red;
-    selected-normal-foreground: @fg;
+    selected-normal-foreground: @bg;
 
     selected-active-background: @red;
-    selected-active-foreground: @fg;
+    selected-active-foreground: @bg;
 
     selected-urgent-background: @red;
-    selected-urgent-foreground: @fg;
+    selected-urgent-foreground: @bg;
 
     alternate-normal-background: @bg;
     alternate-normal-foreground: @fg;
@@ -130,7 +130,7 @@ element normal.normal {
 
 element selected.normal {
     background-color: @red;
-    text-color: @fg;
+    text-color: @bg;
 }
 
 element alternate.normal {
@@ -140,12 +140,12 @@ element alternate.normal {
 
 element urgent.normal {
     background-color: @red;
-    text-color: @fg;
+    text-color: @bg;
 }
 
 element.selected.urgent {
     background-color: @red;
-    text-color: @fg;
+    text-color: @bg;
 }
 
 element-text highlight {
@@ -181,7 +181,7 @@ button {
 
 button selected {
     background-color: @red;
-    text-color: @fg;
+    text-color: @bg;
 }
 
 message {

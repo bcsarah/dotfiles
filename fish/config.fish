@@ -19,13 +19,13 @@ set -g __fish_git_prompt_showuntrackedfiles 0
 set -g __fish_git_prompt_showupstream none
 
 function fish_prompt
-    set_color 949494
+    set_color A6ADC8
     printf "%s" (prompt_pwd)
 
-    set_color C45151
+    set_color F5C2E7
     printf "%s" (fish_vcs_prompt)
 
-    set_color B14242
+    set_color CBA6F7
     printf " » "
 
     set_color normal

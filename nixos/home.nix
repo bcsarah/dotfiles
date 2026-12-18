@@ -55,6 +55,16 @@ in
         publicShare = null;
     };
 
+    # Ranger .desktop
+    xdg.desktopEntries.ranger = {
+        name = "Ranger";
+        exec = "kitty -e ranger %U";
+        terminal = false;
+        icon = "utilities-terminal";
+        categories = [ "System" "FileManager" ];
+        mimeType = [ "inode/directory" ];
+    };
+
     # Default Applicattions
     xdg.mimeApps = {
         enable = true;
@@ -123,7 +133,7 @@ in
         opencode python3 gcc gnumake nodejs cargo
 
         # GUI
-        firefox pavucontrol mpv imv localsend 
+        firefox pavucontrol mpv imv #localsend
 
         # WM
         kitty dunst brightnessctl libnotify
@@ -134,7 +144,7 @@ in
         })
 
         # Xorg
-        i3lock xss-lock xidlehook xwallpaper xclip picom maim redshift ffmpeg-full
+        i3lock xss-lock xidlehook xwallpaper xclip picom maim redshift #ffmpeg-full
 
         # Wayland
         #swaylock swaybg wl-clipboard wlsunset wl-xsatellite wf-recorder

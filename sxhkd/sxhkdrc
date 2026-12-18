@@ -1,8 +1,8 @@
 # homerow
-super + {q, Return}
+super + Return
     kitty
 
-super + w
+super + q
 	bspc node -c
     
 super + e

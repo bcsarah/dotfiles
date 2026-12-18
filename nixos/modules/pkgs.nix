@@ -15,8 +15,8 @@
         packages = [
             "com.valvesoftware.Steam"
             "sh.ppy.osu"
-            "org.vinegarhq.Sober"
-            "com.fightcade.Fightcade"
+            #"org.vinegarhq.Sober"
+            #"com.fightcade.Fightcade"
         ];
     };
 
