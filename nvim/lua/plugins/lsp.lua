@@ -8,43 +8,33 @@ return {
             vim.lsp.config("*", {
                 capabilities = require("cmp_nvim_lsp").default_capabilities(),
             })
+            vim.lsp.enable({
+                "lua_ls",
+                "nil_ls",
+                "pyright",
+                "clangd",
+                "html",
+                "cssls",
+                "jsonls",
+                "eslint",
+            })
         end,
-    },
-
-    -- mason
-    {
-        "mason-org/mason.nvim",
-        opts = {},
-    },
-
-    -- mason config
-    {
-        "mason-org/mason-lspconfig.nvim",
-        dependencies = {
-            "mason-org/mason.nvim",
-            "neovim/nvim-lspconfig",
-        },
-        opts = {},
     },
 
     -- completion
     {
         "hrsh7th/nvim-cmp",
-        dependencies = {
-            "hrsh7th/cmp-nvim-lsp",
-            "hrsh7th/cmp-buffer",
-            "hrsh7th/cmp-path",
-        },
+        dependencies = { "hrsh7th/cmp-nvim-lsp", "hrsh7th/cmp-buffer", "hrsh7th/cmp-path" },
+
         config = function()
             local cmp = require("cmp")
 
             cmp.setup({
                 sources = {
                     { name = "nvim_lsp" },
-                    { name = "buffer" },
+                    //{ name = "buffer" },
                     { name = "path" },
                 },
-
                 mapping = cmp.mapping.preset.insert({
                     ["<C-Space>"] = cmp.mapping.complete(),
                     ["<CR>"] = cmp.mapping.confirm({ select = true }),

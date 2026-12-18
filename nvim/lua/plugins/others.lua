@@ -43,11 +43,11 @@ return {
 
     -- treesj
     {
-        'Wansmer/treesj',
-        keys = { '<space>m', '<space>j', '<space>s' },
-        dependencies = { 'nvim-treesitter/nvim-treesitter' }, -- if you install parsers with `nvim-treesitter`
+        "Wansmer/treesj",
+        keys = { "<space>m", "<space>j", "<space>s" },
+        dependencies = { "nvim-treesitter/nvim-treesitter" },
         config = function()
-            require('treesj').setup()
+            require("treesj").setup()
         end,
     },
 }

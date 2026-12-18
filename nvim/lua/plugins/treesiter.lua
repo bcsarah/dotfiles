@@ -1,7 +1,7 @@
 return {
-    'nvim-treesitter/nvim-treesitter',
-    branch = 'master',
-    build = ':TSUpdate',
+    "nvim-treesitter/nvim-treesitter",
+    branch = "master",
+    build = ":TSUpdate",
 
     config = function()
         local configs = require("nvim-treesitter.configs")
@@ -12,6 +12,7 @@ return {
             ensure_installed = {
                 "markdown",
                 "lua",
+                "nix",
                 "c",
                 "html",
                 "css",

@@ -124,13 +124,16 @@ in
 
     home.packages = with pkgs; [
         # CLI
-        wget bat tree fzf ripgrep zip unzip
+        wget bat eza fzf ripgrep zip unzip
         
         # Tools
-        fastfetch tmux btop ranger cmus ncdu lazygit bluetui syncthing
+        fastfetch tmux btop ranger lazygit bluetui syncthing
 
         # Coding
-        opencode python3 gcc gnumake nodejs cargo
+        opencode python3 gcc gnumake
+
+        # LSP
+        lua-language-server nil pyright clang-tools vscode-langservers-extracted
 
         # GUI
         firefox pavucontrol mpv imv #localsend

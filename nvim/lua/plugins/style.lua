@@ -14,9 +14,7 @@ return {
 
                 integrations = {
                     treesitter = true,
-                    native_lsp = {
-                        enabled = true,
-                    },
+                    native_lsp = { enabled = true },
                     telescope = true,
                     cmp = true,
                     gitsigns = true,
