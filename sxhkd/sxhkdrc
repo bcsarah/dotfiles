@@ -16,9 +16,6 @@ super + {r, shift + r}
 super + b
     firefox
 
-super + s
-    kitty -e cmus
-
 super + period
     rofi -show emoji
 

@@ -124,7 +124,7 @@ in
 
     home.packages = with pkgs; [
         # CLI
-        wget bat eza fzf ripgrep zip unzip
+        wget bat eza zoxide fzf ripgrep zip unzip
         
         # Tools
         fastfetch tmux btop ranger lazygit bluetui syncthing
@@ -136,7 +136,7 @@ in
         lua-language-server nil pyright clang-tools vscode-langservers-extracted
 
         # GUI
-        firefox pavucontrol mpv imv #localsend
+        qutebrowser firefox pavucontrol mpv imv #localsend
 
         # WM
         kitty dunst brightnessctl libnotify
