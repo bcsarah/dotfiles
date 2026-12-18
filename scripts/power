@@ -18,7 +18,7 @@ input=$(printf "$options" | rofi -dmenu -p "up: $uptime")
 
 case "$input" in
     lock)
-        i3lock --color 1c1c1c
+        i3lock --color 1e1e2e
         ;;
     exit)
         bspc quit
