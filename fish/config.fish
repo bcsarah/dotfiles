@@ -19,6 +19,8 @@ set -g __fish_git_prompt_showuntrackedfiles 0
 set -g __fish_git_prompt_showupstream none
 
 function fish_prompt
+    printf "\n"
+
     set_color A6ADC8
     printf "%s" (prompt_pwd)
 
@@ -49,10 +51,10 @@ alias lg="lazygit"
 alias ff="fastfetch"
 alias vi="nvim"
 alias vim="nvim"
-alias ls="eza -l --icons"
-alias la="eza -lah --icons"
+alias ls="eza --icons -l"
+alias la="eza --icons -lah"
 alias ln="ln -sfnv"
-alias tree="eza --tree -a -L 2 --icons"
+alias tree="eza --tree --icons -a -L 2"
 alias cat="bat --plain --no-paging"
 alias bat="bat --plain --no-paging"
 alias ping="ping -c 3"

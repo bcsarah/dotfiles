@@ -30,8 +30,6 @@
         { "type": "wm",       "key": "wm  " },
         { "type": "shell",    "key": "sh  " },
         { "type": "command",  "key": "mem ", "text": "free -m | awk '/Mem:/ {printf \"%.0f MB / %.0f MB\", $3, $2}'" },
-
-        "break"
     ]
 }
 
