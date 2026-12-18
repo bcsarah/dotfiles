@@ -11,6 +11,7 @@ let
         "sxhkd"
         "rofi"
         "picom"
+        "polybar"
         "dunst"
         "fish"
         "nvim"
@@ -114,6 +115,10 @@ in
     };
 
     # Programs & Packages
+    programs.firefox = {
+        enable = true;
+    };
+
     programs.git = {
         enable = true;
         settings.user = { 
@@ -136,7 +141,7 @@ in
         lua-language-server nil pyright clang-tools vscode-langservers-extracted
 
         # GUI
-        qutebrowser firefox pavucontrol mpv imv #localsend
+        pavucontrol mpv imv
 
         # WM
         kitty dunst brightnessctl libnotify
@@ -147,7 +152,7 @@ in
         })
 
         # Xorg
-        i3lock xss-lock xidlehook xwallpaper xclip picom maim redshift #ffmpeg-full
+        i3lock xss-lock xidlehook xwallpaper polybar xclip picom maim redshift #ffmpeg-full
 
         # Wayland
         #swaylock swaybg wl-clipboard wlsunset wl-xsatellite wf-recorder
