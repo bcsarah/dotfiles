@@ -44,6 +44,6 @@ xwallpaper --zoom ~/dotfiles/wpp.jpg
 redshift -O 3000 -P
 dunst &
 picom &
-sxhkd &
+# sxhkd &
 
 syncthing --no-browser

@@ -37,8 +37,8 @@
     # Firewall
     networking.firewall = {
         enable = true;
-        allowedTCPPorts = [ 53317 ];
-        allowedUDPPorts = [ 53317 ];
+        # allowedTCPPorts = [ 53317 ];
+        # allowedUDPPorts = [ 53317 ];
     };
 
     # Games

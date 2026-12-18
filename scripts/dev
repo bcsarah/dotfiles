@@ -8,7 +8,7 @@ dir=$(printf "%s\n" "dotfiles" "$(ls $base)" | rofi -dmenu -p "projects")
 if [ -z "$dir" ]; then
     exit 0
 elif [ $dir = "dotfiles" ]; then
-    kitty -e fish -c 'cd $HOME/dotfiles && ranger $HOME/$dir; exec fish'
+    kitty -e ranger "$HOME/dotfiles"
 else
     kitty -e tmux new-session -c $base/$dir
 fi

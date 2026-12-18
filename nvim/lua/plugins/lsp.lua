@@ -32,7 +32,7 @@ return {
             cmp.setup({
                 sources = {
                     { name = "nvim_lsp" },
-                    //{ name = "buffer" },
+                    -- { name = "buffer" },
                     { name = "path" },
                 },
                 mapping = cmp.mapping.preset.insert({
