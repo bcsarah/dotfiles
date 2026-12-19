@@ -93,6 +93,9 @@ alias nrb="sudo nixos-rebuild boot --flake ~/dotfiles/nixos#nixos"
 alias nfu="z ~/dotfiles/nixos; nix flake update; z -"
 alias ncg="sudo nix-collect-garbage -d"
 
+# hypr
+alias vhypr="nvim ~/dotfiles/hypr/hyprland.lua"
+
 # pacman
 # alias pi="sudo pacman -S"
 # alias pr="sudo pacman -Rns"
