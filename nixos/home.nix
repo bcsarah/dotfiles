@@ -54,16 +54,6 @@ in
         publicShare = null;
     };
 
-    # Ranger .desktop
-    xdg.desktopEntries.ranger = {
-        name = "Ranger";
-        exec = "kitty -e ranger %U";
-        terminal = false;
-        icon = "utilities-terminal";
-        categories = [ "System" "FileManager" ];
-        mimeType = [ "inode/directory" ];
-    };
-
     # Default Applicattions
     xdg.mimeApps = {
         enable = true;
@@ -72,7 +62,7 @@ in
             "text/html"              = "firefox.desktop";
             "x-scheme-handler/http"  = "firefox.desktop";
             "x-scheme-handler/https" = "firefox.desktop";
-            "inode/directory"        = "ranger.desktop";
+            "inode/directory"        = "kitty.desktop";
             "image/png"              = "imv.desktop";
             "image/jpeg"             = "imv.desktop";
             "image/webp"             = "imv.desktop";
@@ -113,10 +103,6 @@ in
     };
 
     # Programs & Packages
-    programs.firefox = {
-        enable = true;
-    };
-
     programs.git = {
         enable = true;
         settings.user = { 
@@ -131,28 +117,18 @@ in
         
         # Tools
         tmux btop ranger lazygit bluetui syncthing
-
-        # Awesome
         fastfetch cmatrix asciiquarium cowsay cava
 
         # Coding
         opencode python3 gcc gnumake
-
-        # LSP
         lua-language-server nil pyright clang-tools vscode-langservers-extracted
 
         # GUI
-        pavucontrol mpv imv
+        firefox pavucontrol mpv imv
 
         # WM
         kitty dunst brightnessctl libnotify
-
-        # Rofi
-        (rofi.override {
-            plugins = [ rofi-emoji rofi-calc ];
-        })
-
-        # Wayland
+        (rofi.override { plugins = [ rofi-emoji rofi-calc ]; })
         hyprlock hypridle hyprpaper waybar wl-clipboard grim slurp wlsunset xwayland-satellite wf-recorder
 
         # Icons
