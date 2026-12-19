@@ -2,21 +2,19 @@
 
 let
     homeDirectory = "${config.home.homeDirectory}";
-    dotfiles = "${homeDirectory}/dotfiles";
+    dotfiles      = "${homeDirectory}/dotfiles";
     createSymlink = path: config.lib.file.mkOutOfStoreSymlink path;
 
     configs = [
-        "kitty"
-        "bspwm"
-        "sxhkd"
+        "hypr"
+        "waybar"
         "rofi"
-        "picom"
-        "polybar"
         "dunst"
-        "fish"
+        "kitty"
         "nvim"
         "tmux"
         "ranger"
+        "fish"
         "fastfetch"
     ];
 
@@ -132,7 +130,10 @@ in
         wget bat eza zoxide fzf ripgrep zip unzip
         
         # Tools
-        fastfetch tmux btop ranger lazygit bluetui syncthing
+        tmux btop ranger lazygit bluetui syncthing
+
+        # Awesome
+        fastfetch cmatrix asciiquarium cowsay cava
 
         # Coding
         opencode python3 gcc gnumake
@@ -151,11 +152,8 @@ in
             plugins = [ rofi-emoji rofi-calc ];
         })
 
-        # Xorg
-        i3lock xss-lock xidlehook xwallpaper polybar xclip picom maim redshift #ffmpeg-full
-
         # Wayland
-        #swaylock swaybg wl-clipboard wlsunset wl-xsatellite wf-recorder
+        hyprlock hypridle hyprpaper waybar wl-clipboard grim slurp wlsunset xwayland-satellite wf-recorder
 
         # Icons
         papirus-icon-theme adw-gtk3 google-cursor

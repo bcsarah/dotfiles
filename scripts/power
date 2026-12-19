@@ -18,10 +18,10 @@ input=$(printf "$options" | rofi -dmenu -p "up: $uptime")
 
 case "$input" in
     lock)
-        i3lock --color 1e1e2e
+        hyprlock
         ;;
     exit)
-        bspc quit
+        hyprctl dispatch exit
         ;;
     suspend)
         systemctl suspend

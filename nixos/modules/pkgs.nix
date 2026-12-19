@@ -4,10 +4,8 @@
     nixpkgs.config.allowUnfree = true;
 
     # Services & Programs
-    security.pam.services.i3lock.enable = true;
     programs.fish.enable = true;
     programs.neovim.enable = true;
-    programs.dconf.enable = true;
 
     # Flatpak
     services.flatpak = {
@@ -20,32 +18,12 @@
         ];
     };
 
-    # XDG Portal
-    xdg.portal = {
-        enable = true;
-        config.common.default = "*";
-        extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
-    };
-
     # WM / DM
     services.displayManager.ly.enable = true;
-    services.xserver = {
-        enable = true;
-        xkb = {
-            layout = "us";
-            variant = "intl";
-            #options = "caps:escape";
-        };
-
-        excludePackages = with pkgs; [ xterm ];
-        windowManager.bspwm.enable = true;
-    };
+    programs.hyprland.enable = true;
 
     # Environment Packages
-    environment.systemPackages = with pkgs; [
-        evtest
-        usbutils
-    ];
+    environment.systemPackages = with pkgs; [ ];
 
     # Fonts
     fonts.packages = with pkgs; [
