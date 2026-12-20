@@ -124,7 +124,7 @@ in
         lua-language-server nil pyright clang-tools vscode-langservers-extracted
 
         # GUI
-        firefox pavucontrol mpv imv
+        firefox pavucontrol mpv
 
         # WM
         kitty dunst brightnessctl libnotify

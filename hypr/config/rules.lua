@@ -78,11 +78,11 @@ for _, class in ipairs(games) do
     })
 end
 
--- Floating
+-- Pavucontrol
 hl.window_rule({
     name = "pavucontrol",
     match = {
-        class = "^pavucontrol$",
+        class = "^org.pulseaudio.pavucontrol$",
     },
     float = true,
     center = true,

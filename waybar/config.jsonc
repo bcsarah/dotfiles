@@ -28,7 +28,7 @@
     "clock": {
         "interval": 5,
         "format": "  {:%H:%M}",
-        "format-alt": "  {:%d/%m/%Y}",
+        "format-alt": "  {:%d/%m}",
         "tooltip": false
     },
 

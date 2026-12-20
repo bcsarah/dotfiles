@@ -33,10 +33,19 @@ hl.bind(mainMod .. " + N",      hl.dsp.exec_cmd("~/dotfiles/scripts/dev"))
 hl.bind(mainMod .. " + O",      hl.dsp.exec_cmd("~/dotfiles/scripts/notes"))
 
 -- Focus
-hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + h", layout_bind({
+    scrolling = hl.dsp.layout("focus l"),
+    dwindle = hl.dsp.focus({ direction = "left" })
+
+}))
+
+hl.bind(mainMod .. " + l", layout_bind({
+    scrolling = hl.dsp.layout("focus r"),
+    dwindle = hl.dsp.focus({ direction = "right" })
+}))
+
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
 
 -- Move
 hl.bind(mainMod .. " + Shift + h", layout_bind({
