@@ -1,7 +1,6 @@
 {
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
-        nix-flatpak.url = "github:gmodena/nix-flatpak";
 
         home-manager = {
             url = "github:nix-community/home-manager/release-26.11";
@@ -9,14 +8,13 @@
         };
     };
 
-    outputs = { nixpkgs, home-manager, nix-flatpak, ... }: {
+    outputs = { nixpkgs, home-manager, ... }: {
         nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
 
             modules = [
                 ./configuration.nix
                 home-manager.nixosModules.default
-                nix-flatpak.nixosModules.nix-flatpak
 
                 {
                     home-manager.useGlobalPkgs = true;

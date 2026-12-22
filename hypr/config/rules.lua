@@ -60,23 +60,13 @@ hl.window_rule({
 })
 
 -- Games
-local games = {
-    "com.valvesoftware.Steam",
-    "sh.ppy.osu",
-    "org.vinegarhq.Sober",
-    "com.fightcade.Fightcade",
-    "net.clonehero.CloneHero",
-}
-
-for _, class in ipairs(games) do
-    hl.window_rule({
-        name = "game-" .. class,
-        match = {
-            class = "^" .. class .. "$",
-        },
-        workspace = "3",
-    })
-end
+hl.window_rule({
+    name = "steam",
+    match = {
+        class = "steam",
+    },
+    workspace = "3",
+})
 
 -- Pavucontrol
 hl.window_rule({

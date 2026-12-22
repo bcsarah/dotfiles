@@ -10,7 +10,6 @@ return {
             })
             vim.lsp.enable({
                 "lua_ls",
-                "nil_ls",
                 "pyright",
                 "clangd",
                 "html",

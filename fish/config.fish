@@ -46,7 +46,6 @@ alias v="nvim"
 alias vs="sudo nvim"
 
 # existing
-alias cd="z"
 alias lg="lazygit"
 alias ff="fastfetch"
 alias vi="nvim"
@@ -90,7 +89,7 @@ alias vpkgs="nvim ~/dotfiles/nixos/modules/pkgs.nix"
 alias rnix="ranger ~/dotfiles/nixos/"
 alias nrs="sudo nixos-rebuild switch --flake ~/dotfiles/nixos#nixos"
 alias nrb="sudo nixos-rebuild boot --flake ~/dotfiles/nixos#nixos"
-alias nfu="z ~/dotfiles/nixos; nix flake update; z -"
+alias nfu="cd ~/dotfiles/nixos; sudo nix flake update; cd -"
 alias ncg="sudo nix-collect-garbage -d"
 
 # hypr
@@ -123,6 +122,3 @@ alias vhypr="nvim ~/dotfiles/hypr/hyprland.lua"
 # alias xs="xbps-query -Rs"
 # alias xq="xbps-query -m"
 # alias xrm="sudo xbps-remove -Oo"
-
-# zoxide
-zoxide init fish | source

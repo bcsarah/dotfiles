@@ -22,14 +22,11 @@ let
         btop = "btop";
         nvim = "Neovim";
         ranger = "Ranger";
-        redshift = "Redshift";
-        redshift-gtk = "Redshift GTK";
         rofi = "Rofi";
         rofi-theme-selector = "Rofi Theme Selector";
         mpv = "mpv";
         nixos-manual = "NixOS Manual";
         syncthing-ui = "Syncthing Web UI";
-        "org.pulseaudio.pavucontrol" = "Volume Control";
     };
 in
 
@@ -113,15 +110,14 @@ in
 
     home.packages = with pkgs; [
         # CLI
-        wget bat eza zoxide fzf ripgrep zip unzip
+        wget bat eza fzf ripgrep ncdu zip unzip
         
         # Tools
-        tmux btop ranger lazygit bluetui syncthing
-        fastfetch cmatrix asciiquarium cowsay cava
+        tmux btop ranger lazygit bluetui syncthing fastfetch
 
         # Coding
         opencode python3 gcc gnumake
-        lua-language-server nil pyright clang-tools vscode-langservers-extracted
+        lua-language-server pyright clang-tools vscode-langservers-extracted
 
         # GUI
         firefox pavucontrol mpv
@@ -129,7 +125,7 @@ in
         # WM
         kitty dunst brightnessctl libnotify
         (rofi.override { plugins = [ rofi-emoji rofi-calc ]; })
-        hyprlock hypridle hyprpaper waybar wl-clipboard grim slurp wlsunset xwayland-satellite wf-recorder
+        hyprlock hypridle hyprpaper hyprsunset waybar wl-clipboard grim slurp xwayland-satellite wf-recorder
 
         # Icons
         papirus-icon-theme adw-gtk3 google-cursor

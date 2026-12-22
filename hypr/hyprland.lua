@@ -9,7 +9,7 @@ require("config.binds")
 --- AUTOSTART ---
 hl.on("hyprland.start", function () 
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("wlsunset -t 3000 -T 3001")
+    hl.exec_cmd("hyprsunset -t 2500")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("waybar")
     hl.exec_cmd("dunst")

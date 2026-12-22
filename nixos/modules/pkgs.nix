@@ -6,17 +6,7 @@
     # Services & Programs
     programs.fish.enable = true;
     programs.neovim.enable = true;
-
-    # Flatpak
-    services.flatpak = {
-        enable = true;
-        packages = [
-            "com.valvesoftware.Steam"
-            "sh.ppy.osu"
-            #"org.vinegarhq.Sober"
-            #"com.fightcade.Fightcade"
-        ];
-    };
+    programs.steam.enable = true;
 
     # WM / DM
     services.displayManager.ly.enable = true;
