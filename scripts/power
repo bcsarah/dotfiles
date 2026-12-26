@@ -18,7 +18,7 @@ input=$(printf "$options" | rofi -dmenu -p "up: $uptime")
 
 case "$input" in
     lock)
-        hyprlock
+        swaylock
         ;;
     exit)
         hyprctl dispatch exit

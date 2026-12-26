@@ -4,7 +4,7 @@
     # Bootloader
     boot.loader = {
         efi.canTouchEfiVariables = true;
-        timeout = 0;
+        timeout = 3;
 
         grub = {
             enable = true;
@@ -48,4 +48,5 @@
     # Others
     nix.settings.warn-dirty = false;
     hardware.bluetooth.enable = true;
+    services.power-profiles-daemon.enable = true;
 }

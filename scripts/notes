@@ -6,8 +6,8 @@ base="$HOME/$notes"
 dir=$(ls $base | rofi -dmenu -p "folder")
 [ -z "$dir" ] && exit 0
 
-note=$(ls "$base/$dir" | grep ".md" | sed 's/\.md$//' | rofi -dmenu -p "notes")
+note=$(ls --group-directories-first "$base/$dir" | rofi -dmenu -p "notes")
 [ -z "$note" ] && exit 0
 
-file="$base/$dir/$note.md"
+file="$base/$dir/$note"
 kitty -d $base -e nvim $file

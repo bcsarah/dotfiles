@@ -1,7 +1,7 @@
 --- LAYOUT ---
 hl.config({
     general = {
-        layout = "scrolling",
+        layout = "dwindle",
     },
 
     -- Dwindle

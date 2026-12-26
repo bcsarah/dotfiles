@@ -12,4 +12,16 @@ return {
         ft = "markdown",
         opts = {},
     },
+
+    -- table formatter
+    {
+        "timantipov/md-table-tidy.nvim",
+        opts = {
+            padding = 1,
+            keymap = {
+              table_tidy = "<leader>tt",
+              table_tidy_all = "<leader>ta",
+            },
+        }
+    },
 }

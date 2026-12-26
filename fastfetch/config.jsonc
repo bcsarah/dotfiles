@@ -25,7 +25,7 @@
 
         { "type": "os",       "key": "os  ", "format": "{name} {version}"},
         { "type": "kernel",   "key": "ker " },
-        { "type": "packages", "key": "pkg ", "format": "{all}" },
+        { "type": "packages", "key": "pkg " },
         { "type": "command",  "key": "age ", "text": "birth=$(stat -c %W /); if [ \"$birth\" -gt 0 ]; then echo $((( $(date +%s) - birth ) / 86400)) days; else echo 'unknown'; fi" },
         { "type": "wm",       "key": "wm  " },
         { "type": "shell",    "key": "sh  " },

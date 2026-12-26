@@ -11,6 +11,7 @@ let
         "rofi"
         "dunst"
         "kitty"
+        "swaylock"
         "nvim"
         "tmux"
         "ranger"
@@ -113,7 +114,8 @@ in
         wget bat eza fzf ripgrep ncdu zip unzip
         
         # Tools
-        tmux btop ranger lazygit bluetui syncthing fastfetch
+        tmux btop ranger lazygit bluetui syncthing
+        fastfetch cmatrix asciiquarium cowsay cava
 
         # Coding
         opencode python3 gcc gnumake
@@ -125,7 +127,7 @@ in
         # WM
         kitty dunst brightnessctl libnotify
         (rofi.override { plugins = [ rofi-emoji rofi-calc ]; })
-        hyprlock hypridle hyprpaper hyprsunset waybar wl-clipboard grim slurp xwayland-satellite wf-recorder
+        swaylock-effects swayidle swaybg wlsunset waybar wl-clipboard grim slurp xwayland-satellite wf-recorder
 
         # Icons
         papirus-icon-theme adw-gtk3 google-cursor

@@ -38,14 +38,12 @@ function fish_greeting
 end
 
 
-# mini
+# alias
 alias x="startx"
 alias r="ranger"
 alias t="tmux"
 alias v="nvim"
 alias vs="sudo nvim"
-
-# existing
 alias lg="lazygit"
 alias ff="fastfetch"
 alias vi="nvim"
@@ -64,10 +62,10 @@ alias psg="ps aux | grep -i"
 
 # new
 alias now="date '+%d/%m/%Y %H:%M:%S'"
-alias untar="tar -xvf"
-alias record="ffmpeg -f x11grab -framerate 60 -video_size 1366x768 -i :0 -f pulse -i default -c:v libx264 -preset ultrafast -c:a aac"
-alias camera="ffplay -f v4l2 /dev/video0 -vf hflip"
+alias img="kitty +kitten icat"
 alias mount-pendrive="sudo mount -o uid=$(id -u),gid=$(id -g) /dev/sda1 /mnt"
+# alias record="ffmpeg -f x11grab -framerate 60 -video_size 1366x768 -i :0 -f pulse -i default -c:v libx264 -preset ultrafast -c:a aac"
+# alias camera="ffplay -f v4l2 /dev/video0 -vf hflip"
 
 # git
 # alias ga="git add ."
@@ -81,7 +79,10 @@ alias mount-pendrive="sudo mount -o uid=$(id -u),gid=$(id -g) /dev/sda1 /mnt"
 # alias gsm="git switch master"
 # alias gdu="git restore ."
 # alias gua="git restore --staged ."
-alias gcl="git clone"
+# alias gcl="git clone"
+
+# hypr
+alias vhypr="nvim ~/dotfiles/hypr/hyprland.lua"
 
 # nix
 alias vnix="nvim ~/dotfiles/nixos/home.nix"
@@ -91,9 +92,6 @@ alias nrs="sudo nixos-rebuild switch --flake ~/dotfiles/nixos#nixos"
 alias nrb="sudo nixos-rebuild boot --flake ~/dotfiles/nixos#nixos"
 alias nfu="cd ~/dotfiles/nixos; sudo nix flake update; cd -"
 alias ncg="sudo nix-collect-garbage -d"
-
-# hypr
-alias vhypr="nvim ~/dotfiles/hypr/hyprland.lua"
 
 # pacman
 # alias pi="sudo pacman -S"
@@ -114,11 +112,3 @@ alias vhypr="nvim ~/dotfiles/hypr/hyprland.lua"
 # alias eq="cat /var/lib/portage/world"
 # alias erm="sudo emerge --depclean"
 # alias vmake="sudo nvim /etc/portage/make.conf"
-
-# xbps
-# alias xi="sudo xbps-install"
-# alias xr="sudo xbps-remove -R"
-# alias xu="sudo xbps-install -Su"
-# alias xs="xbps-query -Rs"
-# alias xq="xbps-query -m"
-# alias xrm="sudo xbps-remove -Oo"
