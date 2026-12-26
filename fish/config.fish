@@ -41,6 +41,7 @@ end
 # alias
 alias x="startx"
 alias r="ranger"
+alias y="yazi"
 alias t="tmux"
 alias v="nvim"
 alias vs="sudo nvim"
@@ -87,7 +88,6 @@ alias vhypr="nvim ~/dotfiles/hypr/hyprland.lua"
 # nix
 alias vnix="nvim ~/dotfiles/nixos/home.nix"
 alias vpkgs="nvim ~/dotfiles/nixos/modules/pkgs.nix"
-alias rnix="ranger ~/dotfiles/nixos/"
 alias nrs="sudo nixos-rebuild switch --flake ~/dotfiles/nixos#nixos"
 alias nrb="sudo nixos-rebuild boot --flake ~/dotfiles/nixos#nixos"
 alias nfu="cd ~/dotfiles/nixos; sudo nix flake update; cd -"

@@ -14,7 +14,7 @@ let
         "swaylock"
         "nvim"
         "tmux"
-        "ranger"
+        "yazi"
         "fish"
         "fastfetch"
     ];
@@ -22,7 +22,7 @@ let
     hiddenDesktops = {
         btop = "btop";
         nvim = "Neovim";
-        ranger = "Ranger";
+        yazi = "Yazi File Manager";
         rofi = "Rofi";
         rofi-theme-selector = "Rofi Theme Selector";
         mpv = "mpv";
@@ -114,7 +114,7 @@ in
         wget bat eza fzf ripgrep ncdu zip unzip
         
         # Tools
-        tmux btop ranger lazygit bluetui syncthing
+        tmux btop yazi lazygit bluetui syncthing
         fastfetch cmatrix asciiquarium cowsay cava
 
         # Coding
