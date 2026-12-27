@@ -1,0 +1,63 @@
+# window
+window-decoration = none
+confirm-close-surface = false
+
+# clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = ctrl+shift+c=copy_to_clipboard
+copy-on-select = clipboard
+
+# splits
+keybind = alt+enter=new_split
+keybind = alt+q=close_surface
+
+# vim motions
+keybind = alt+h=goto_split:left
+keybind = alt+j=goto_split:down
+keybind = alt+k=goto_split:up
+keybind = alt+l=goto_split:right
+
+# tabs
+keybind = alt+t=new_tab
+keybind = alt+1=goto_tab:1
+keybind = alt+2=goto_tab:2
+keybind = alt+3=goto_tab:3
+keybind = alt+4=goto_tab:4
+
+# tab bar
+gtk-custom-css = ~/.config/ghostty/tabbar.css
+gtk-tabs-location = top
+gtk-wide-tabs = false
+
+# layout
+split-divider-color = #6C7086
+keybind = alt+shift+c=reload_config
+
+# Catppuccin Mocha
+foreground = #CDD6F4
+background = #1E1E2E
+
+selection-foreground = #1E1E2E
+selection-background = #F5E0DC
+
+cursor-color = #F5E0DC
+cursor-text = #1E1E2E
+
+# palette
+palette = 0=#45475A
+palette = 1=#F38BA8
+palette = 2=#A6E3A1
+palette = 3=#F9E2AF
+palette = 4=#89B4FA
+palette = 5=#F5C2E7
+palette = 6=#94E2D5
+palette = 7=#BAC2DE
+
+palette = 8=#585B70
+palette = 9=#F38BA8
+palette = 10=#A6E3A1
+palette = 11=#F9E2AF
+palette = 12=#89B4FA
+palette = 13=#F5C2E7
+palette = 14=#94E2D5
+palette = 15=#A6ADC8
