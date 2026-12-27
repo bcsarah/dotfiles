@@ -6,12 +6,13 @@ let
     createSymlink = path: config.lib.file.mkOutOfStoreSymlink path;
 
     configs = [
-        "hypr"
+        "mango"
+        "foot"
         "waybar"
         "rofi"
         "dunst"
-        "kitty"
         "swaylock"
+
         "nvim"
         "tmux"
         "yazi"
@@ -26,7 +27,8 @@ let
         rofi = "Rofi";
         rofi-theme-selector = "Rofi Theme Selector";
         mpv = "mpv";
-        nixos-manual = "NixOS Manual";
+        foot-server = "Foot Server";
+        footclient = "Foot Client";
         syncthing-ui = "Syncthing Web UI";
     };
 in
@@ -60,7 +62,7 @@ in
             "text/html"              = "firefox.desktop";
             "x-scheme-handler/http"  = "firefox.desktop";
             "x-scheme-handler/https" = "firefox.desktop";
-            "inode/directory"        = "kitty.desktop";
+            "inode/directory"        = "foot.desktop";
             "image/png"              = "imv.desktop";
             "image/jpeg"             = "imv.desktop";
             "image/webp"             = "imv.desktop";
@@ -97,7 +99,7 @@ in
         theme.name = "catppuccin-mocha-mauve-standard";
         iconTheme.name = "Papirus-Dark";
         cursorTheme.name = "GoogleDot-Black";
-        font.name = "JetBrainsMono Nerd Font Regular";
+        font.name = "JetBrains Mono";
         font.size = 12;
 
         gtk4 = {
@@ -128,10 +130,10 @@ in
         lua-language-server pyright clang-tools vscode-langservers-extracted
 
         # GUI
-        firefox pavucontrol mpv
+        firefox pavucontrol mpv imv
 
         # WM
-        kitty dunst brightnessctl libnotify
+        foot dunst brightnessctl libnotify
         (rofi.override { plugins = [ rofi-emoji rofi-calc ]; })
         swaylock-effects swayidle swaybg wlsunset waybar wl-clipboard grim slurp xwayland-satellite wf-recorder
 

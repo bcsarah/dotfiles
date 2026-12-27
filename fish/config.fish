@@ -2,7 +2,7 @@ set -gx PATH "$HOME/.local/bin" $PATH
 
 set -gx EDITOR nvim
 set -gx VISUAL nvim
-set -gx TERMINAL kitty
+set -gx TERMINAL foot
 
 set -gx XDG_CONFIG_HOME "$HOME/.config"
 set -gx XDG_CACHE_HOME "$HOME/.cache"
@@ -48,8 +48,8 @@ alias lg="lazygit"
 alias ff="fastfetch"
 alias vi="nvim"
 alias vim="nvim"
-alias ls="eza --icons -l"
-alias la="eza --icons -lah"
+alias ls="eza --icons --group-directories-first -l"
+alias la="eza --icons --group-directories-first -lah"
 alias ln="ln -sfnv"
 alias tree="eza --tree --icons -a -L 2"
 alias cat="bat --plain --no-paging"
@@ -62,7 +62,6 @@ alias psg="ps aux | grep -i"
 
 # new
 alias now="date '+%d/%m/%Y %H:%M:%S'"
-alias img="kitty +kitten icat"
 alias mount-pendrive="sudo mount -o uid=$(id -u),gid=$(id -g) /dev/sda1 /mnt"
 # alias record="ffmpeg -f x11grab -framerate 60 -video_size 1366x768 -i :0 -f pulse -i default -c:v libx264 -preset ultrafast -c:a aac"
 # alias camera="ffplay -f v4l2 /dev/video0 -vf hflip"
@@ -82,7 +81,7 @@ alias mount-pendrive="sudo mount -o uid=$(id -u),gid=$(id -g) /dev/sda1 /mnt"
 # alias gcl="git clone"
 
 # hypr
-alias vhypr="nvim ~/dotfiles/hypr/hyprland.lua"
+alias vmango="nvim ~/dotfiles/mango/config.toml"
 
 # nix
 alias vnix="nvim ~/dotfiles/nixos/home.nix"

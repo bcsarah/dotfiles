@@ -5,7 +5,7 @@
     "spacing": 6,
 
     "modules-left": [
-        "hyprland/workspaces"
+        "mango/workspaces"
     ],
 
     "modules-center": [
@@ -18,11 +18,12 @@
         "custom/power"
     ],
 
-    "hyprland/workspaces": {
+    "mango/workspaces": {
         "format": "{name}",
         "on-click": "activate",
         "all-outputs": true,
-        "disable-scroll": true
+        "disable-scroll": true,
+        "hide-empty": true
     },
 
     "clock": {
@@ -88,6 +89,6 @@
     "custom/power": {
         "format": "⏻ ",
         "tooltip": false,
-        "on-click": "hyprctl dispatch exit"
+        "on-click": "~/dotfiles/scripts/power"
     }
 }

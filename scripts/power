@@ -21,7 +21,7 @@ case "$input" in
         swaylock
         ;;
     exit)
-        pkill hypr
+        pkill mango
         ;;
     suspend)
         systemctl suspend

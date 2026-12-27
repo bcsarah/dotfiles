@@ -28,6 +28,10 @@ open = [
     { run = "xdg-open %s1", desc = "Abrir" }
 ]
 
+image = [
+    { run = "imv %s", orphan = true, desc = "imv" }
+]
+
 play = [
     { run = "mpv %s", orphan = true, desc = "MPV" }
 ]
@@ -38,7 +42,7 @@ use = ["edit", "open"]
 
 [[open.prepend_rules]]
 mime = "image/*"
-use = ["open"]
+use = ["image"]
 
 [[open.prepend_rules]]
 mime = "video/*"
