@@ -1,21 +1,21 @@
 # Startup
 exec_once = [
+    "swayidle -w lock 'pidof swaylock || swaylock' before-sleep 'loginctl lock-session' after-resume 'mmsg dispatch wakeup_monitor,eDP-1' timeout 900 'swaylock'",
     "swaybg -i ~/dotfiles/wpp.jpg",
-    "wlsunset -t 3000 -T 6500",
+    "wlsunset -t 3000 -T 3001",
     "waybar",
     "dunst",
     "syncthing --no-browser"
 ]
 
+
 # Environment
 [env]
-"XCURSOR_THEME" = "GoogleDot-Black"
-"XCURSOR_SIZE" = "12"
 "WLR_NO_HARDWARE_CURSORS" = "1"
+
 
 # Global
 [global]
-# General
 tag_num = 4
 tag_gather = 0
 auto_reload_config = 1
@@ -23,7 +23,7 @@ allow_tearing = 1
 
 # Cursor
 cursor_theme = "GoogleDot-Black"
-cursor_size = 12
+cursor_size = 24
 
 # Keyboard
 xkb_rules_layout = "us"
@@ -35,8 +35,12 @@ repeat_rate = 30
 trackpad_natural_scrolling = 1
 
 # Focus
-sloppy_focus = 0
+sloppy_focus = 1
 warp_cursor = 1
+
+
+# Layout
+circle_layout = ["dwindle", "scroller"]
 
 # Dwindle
 dwindle_split_ratio = 0.5
@@ -51,10 +55,8 @@ scroller_focus_center = 0
 scroller_prefer_center = 0
 scroller_prefer_overspread = 1
 
-# Layout switching
-circle_layout = ["dwindle", "scroller"]
 
-# Gaps and borders
+# Gaps & borders
 border_px = 0
 gap_inner_horizontal = 5
 gap_inner_vertical = 5
@@ -74,15 +76,6 @@ blur_params_radius = 10
 blur_params_num_passes = 1
 blur_params_saturation = 1.17
 
-# Shadows
-shadows = 1
-layer_shadows = 1
-shadow_only_floating = 1
-shadows_size = 4
-shadows_blur = 4
-shadows_position_x = 0
-shadows_position_y = 0
-shadows_color = 0x1a1a1aEE
 
 # Animations
 animations = 1
@@ -106,10 +99,10 @@ animation_curve_focus = [0.15, 0.0, 0.1, 1.0]
 tag_animation_direction = 1
 
 
-# Keybindings
+# Binds
 [bind.default]
 
-# Applications
+# Apps
 "SUPER+Return" = "spawn,foot"
 "SUPER+Q" = "killclient"
 "SUPER+R" = "spawn,rofi -show drun"
@@ -124,28 +117,24 @@ tag_animation_direction = 1
 "SUPER+N" = "spawn_shell,$HOME/dotfiles/scripts/dev"
 "SUPER+O" = "spawn_shell,$HOME/dotfiles/scripts/notes"
 
-# Focus
+# Window Management
 "SUPER+H" = "focusdir,left"
 "SUPER+J" = "focusdir,down"
 "SUPER+K" = "focusdir,up"
 "SUPER+L" = "focusdir,right"
 
-# Move windows
 "SUPER+SHIFT+H" = "move_client,left"
 "SUPER+SHIFT+J" = "move_client,down"
 "SUPER+SHIFT+K" = "move_client,up"
 "SUPER+SHIFT+L" = "move_client,right"
 
-# Window behavior
+# Layouts
 "SUPER+V" = "togglefloating"
 "SUPER+F" = "togglefullscreen"
-
-# Layouts
-"SUPER+U" = "setlayout,dwindle"
+"SUPER+U" = "dwindle_toggle_current_split"
 "SUPER+SHIFT+U" = "switch_layout"
-"SUPER+Y" = "dwindle_toggle_current_split"
 
-# Screenshots
+# Screenshot
 "SUPER+P" = 'spawn_shell,grim -g "$(slurp)" - | wl-copy'
 "SUPER+SHIFT+P" = "spawn_shell,grim - | wl-copy"
 
@@ -155,7 +144,12 @@ tag_animation_direction = 1
 "SUPER+3" = "view,3"
 "SUPER+4" = "view,4"
 
-# Audio
+"SUPER+SHIFT+1" = "tag,1"
+"SUPER+SHIFT+2" = "tag,2"
+"SUPER+SHIFT+3" = "tag,3"
+"SUPER+SHIFT+4" = "tag,4"
+
+# Multimedia
 "XF86AudioRaiseVolume" = "spawn,wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
 "XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
 "XF86AudioMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
@@ -163,11 +157,6 @@ tag_animation_direction = 1
 "XF86MonBrightnessUp" = "spawn,brightnessctl -e4 -n2 set 5%+"
 "XF86MonBrightnessDown" = "spawn,brightnessctl -e4 -n2 set 5%-"
 
-[bind.default.conflict]
-"SUPER+SHIFT+1" = ["tag,1", "view,1"]
-"SUPER+SHIFT+2" = ["tag,2", "view,2"]
-"SUPER+SHIFT+3" = ["tag,3", "view,3"]
-"SUPER+SHIFT+4" = ["tag,4", "view,4"]
 
 # Tag rules
 [[rule.tag_rule]]
@@ -190,7 +179,8 @@ id = 4
 layout_name = "dwindle"
 no_hide = 1
 
-# Application rules
+
+# Window Rules
 [[rule.window_rule]]
 app_id = "foot"
 tags = "1"

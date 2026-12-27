@@ -11,9 +11,7 @@ uptime=$(awk '{
     else printf "%dm", m
 }' /proc/uptime)
 
-options="lock\nexit\nsuspend\nreboot\npoweroff"
-
-input=$(printf "$options" | rofi -dmenu -p "up: $uptime")
+input=$(printf '%s\n' lock exit suspend reboot poweroff | rofi -dmenu -p "up: $uptime")
 [ -z "$input" ] && exit 0
 
 case "$input" in
@@ -21,7 +19,7 @@ case "$input" in
         swaylock
         ;;
     exit)
-        pkill mango
+        mmsg dispatch quit
         ;;
     suspend)
         systemctl suspend

@@ -52,33 +52,6 @@ window#waybar {
     border-radius: 8px;
 }
 
-/* System */
-#cpu,
-#memory {
-    padding: 0 10px;
-    margin: 0 2px;
-    border-radius: 8px;
-}
-
-#cpu {
-    color: #94e2d5;
-}
-
-#memory {
-    color: #89b4fa;
-}
-
-/* Audio */
-#pulseaudio {
-    padding: 0 10px;
-    color: #fab387;
-    border-radius: 8px;
-}
-
-#pulseaudio.muted {
-    color: #9399b2;
-}
-
 /* Battery */
 #battery {
     padding: 0 12px;

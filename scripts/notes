@@ -3,7 +3,7 @@
 notes="notes"
 base="$HOME/$notes"
 
-dir=$(ls $base | rofi -dmenu -p "folder")
+dir=$(ls "$base" | rofi -dmenu -p "folder")
 [ -z "$dir" ] && exit 0
 
-foot -e yazi $base/$dir
+foot -e yazi "$base/$dir"

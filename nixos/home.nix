@@ -62,7 +62,7 @@ in
             "text/html"              = "firefox.desktop";
             "x-scheme-handler/http"  = "firefox.desktop";
             "x-scheme-handler/https" = "firefox.desktop";
-            "inode/directory"        = "foot.desktop";
+            "inode/directory"        = "yazi.desktop";
             "image/png"              = "imv.desktop";
             "image/jpeg"             = "imv.desktop";
             "image/webp"             = "imv.desktop";
@@ -135,7 +135,7 @@ in
         # WM
         foot dunst brightnessctl libnotify
         (rofi.override { plugins = [ rofi-emoji rofi-calc ]; })
-        swaylock-effects swayidle swaybg wlsunset waybar wl-clipboard grim slurp xwayland-satellite wf-recorder
+        swaylock-effects swayidle swaybg wlsunset waybar wl-clipboard grim slurp wf-recorder
 
         # Themes
         (catppuccin-gtk.override { variant = "mocha"; accents = [ "mauve" ]; size = "standard"; })
