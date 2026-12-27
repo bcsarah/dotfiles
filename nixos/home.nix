@@ -10,7 +10,7 @@ let
         "waybar"
         "rofi"
         "dunst"
-        "kitty"
+        "ghostty"
         "swaylock"
         "nvim"
         "tmux"
@@ -60,7 +60,7 @@ in
             "text/html"              = "firefox.desktop";
             "x-scheme-handler/http"  = "firefox.desktop";
             "x-scheme-handler/https" = "firefox.desktop";
-            "inode/directory"        = "kitty.desktop";
+            "inode/directory"        = "ghostty.desktop";
             "image/png"              = "imv.desktop";
             "image/jpeg"             = "imv.desktop";
             "image/webp"             = "imv.desktop";
@@ -93,11 +93,17 @@ in
     # GTK
     gtk = {
         enable = true;
-        theme.name = "adw-gtk3-dark";
+        colorScheme = "dark";
+        theme.name = "catppuccin-mocha-mauve-standard";
         iconTheme.name = "Papirus-Dark";
         cursorTheme.name = "GoogleDot-Black";
         font.name = "JetBrainsMono Nerd Font Regular";
         font.size = 12;
+
+        gtk4 = {
+            enable = true;
+            theme = config.gtk.theme;
+        };
     };
 
     # Programs & Packages
@@ -114,7 +120,7 @@ in
         wget bat eza fzf ripgrep ncdu zip unzip
         
         # Tools
-        tmux btop yazi lazygit bluetui syncthing
+        tmux btop ranger yazi lazygit bluetui syncthing
         fastfetch cmatrix asciiquarium cowsay cava
 
         # Coding
@@ -125,11 +131,12 @@ in
         firefox pavucontrol mpv
 
         # WM
-        kitty dunst brightnessctl libnotify
+        ghostty dunst brightnessctl libnotify
         (rofi.override { plugins = [ rofi-emoji rofi-calc ]; })
         swaylock-effects swayidle swaybg wlsunset waybar wl-clipboard grim slurp xwayland-satellite wf-recorder
 
-        # Icons
-        papirus-icon-theme adw-gtk3 google-cursor
+        # Themes
+        (catppuccin-gtk.override { variant = "mocha"; accents = [ "mauve" ]; size = "standard"; })
+        papirus-icon-theme google-cursor
     ];
 }

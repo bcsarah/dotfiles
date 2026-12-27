@@ -34,9 +34,8 @@ hl.window_rule({
 
 -- Kitty
 hl.window_rule({
-    name = "kitty-workspace",
     match = {
-        class = "^kitty$",
+        class = "^ghostty$",
     },
     workspace = "1",
     focus_on_activate = true,
@@ -44,7 +43,6 @@ hl.window_rule({
 
 -- Firefox
 hl.window_rule({
-    name = "firefox-workspace",
     match = {
         class = "^(firefox|Firefox)$",
     },
@@ -52,7 +50,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "picture-in-picture",
     match = {
         title = "^(Picture-in-Picture)$",
     },
@@ -61,7 +58,6 @@ hl.window_rule({
 
 -- Games
 hl.window_rule({
-    name = "steam",
     match = {
         class = "steam",
     },
@@ -70,7 +66,6 @@ hl.window_rule({
 
 -- Pavucontrol
 hl.window_rule({
-    name = "pavucontrol",
     match = {
         class = "^org.pulseaudio.pavucontrol$",
     },
