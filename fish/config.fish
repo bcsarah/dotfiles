@@ -2,7 +2,7 @@ set -gx PATH "$HOME/.local/bin" $PATH
 
 set -gx EDITOR nvim
 set -gx VISUAL nvim
-set -gx TERMINAL ghostty
+set -gx TERMINAL kitty
 
 set -gx XDG_CONFIG_HOME "$HOME/.config"
 set -gx XDG_CACHE_HOME "$HOME/.cache"
@@ -40,7 +40,6 @@ end
 
 # alias
 alias x="startx"
-alias r="ranger"
 alias y="yazi"
 alias t="tmux"
 alias v="nvim"

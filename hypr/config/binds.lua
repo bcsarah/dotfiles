@@ -15,7 +15,7 @@ end
 local mainMod = "SUPER"
 
 -- Homerow
-hl.bind(mainMod .. " + Return",   hl.dsp.exec_cmd("ghostty"))
+hl.bind(mainMod .. " + Return",   hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + Q",        hl.dsp.window.close())
 hl.bind(mainMod .. " + R",        hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. "+ Shift + R", hl.dsp.exec_cmd("rofi -show run"))

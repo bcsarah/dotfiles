@@ -6,7 +6,7 @@ super + q
 	bspc node -c
     
 super + e
-    kitty -e ranger
+    kitty -e yazi
 
 super + {r, shift + r}
     rofi -show {drun, run}

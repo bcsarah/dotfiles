@@ -35,7 +35,7 @@ hl.window_rule({
 -- Kitty
 hl.window_rule({
     match = {
-        class = "^ghostty$",
+        class = "^kitty$",
     },
     workspace = "1",
     focus_on_activate = true,

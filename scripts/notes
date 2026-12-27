@@ -10,6 +10,6 @@ base="$HOME/$notes"
 # [ -z "$note" ] && exit 0
 #
 # file="$base/$dir/$note"
-# ghostty -d $base -e nvim $file
+# kitty -d $base -e nvim $file
 
-ghostty -e yazi $base
+kitty -e yazi $base

@@ -10,7 +10,7 @@ let
         "waybar"
         "rofi"
         "dunst"
-        "ghostty"
+        "kitty"
         "swaylock"
         "nvim"
         "tmux"
@@ -60,7 +60,7 @@ in
             "text/html"              = "firefox.desktop";
             "x-scheme-handler/http"  = "firefox.desktop";
             "x-scheme-handler/https" = "firefox.desktop";
-            "inode/directory"        = "ghostty.desktop";
+            "inode/directory"        = "kitty.desktop";
             "image/png"              = "imv.desktop";
             "image/jpeg"             = "imv.desktop";
             "image/webp"             = "imv.desktop";
@@ -120,7 +120,7 @@ in
         wget bat eza fzf ripgrep ncdu zip unzip
         
         # Tools
-        tmux btop ranger yazi lazygit bluetui syncthing
+        tmux btop yazi lazygit bluetui syncthing
         fastfetch cmatrix asciiquarium cowsay cava
 
         # Coding
@@ -131,7 +131,7 @@ in
         firefox pavucontrol mpv
 
         # WM
-        ghostty dunst brightnessctl libnotify
+        kitty dunst brightnessctl libnotify
         (rofi.override { plugins = [ rofi-emoji rofi-calc ]; })
         swaylock-effects swayidle swaybg wlsunset waybar wl-clipboard grim slurp xwayland-satellite wf-recorder
 
