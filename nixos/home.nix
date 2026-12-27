@@ -99,7 +99,7 @@ in
         theme.name = "catppuccin-mocha-mauve-standard";
         iconTheme.name = "Papirus-Dark";
         cursorTheme.name = "GoogleDot-Black";
-        font.name = "JetBrains Mono";
+        font.name = "JetBrainsMono Nerd Font";
         font.size = 12;
 
         gtk4 = {

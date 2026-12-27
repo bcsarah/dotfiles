@@ -23,8 +23,5 @@
         nerd-fonts.jetbrains-mono
         noto-fonts-color-emoji
         corefonts
-
-        jetbrains-mono
-        nerd-fonts.symbols-only
     ];
 }
