@@ -14,6 +14,7 @@
     # WM / DM
     services.displayManager.ly.enable = true;
     programs.mango.enable = true;
+    programs.niri.enable = true;
 
     # Environment Packages
     environment.systemPackages = with pkgs; [ ];
