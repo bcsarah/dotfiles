@@ -129,13 +129,13 @@ tag_animation_direction = 1
 "SUPER+SHIFT+L" = "move_client,right"
 
 # Layouts
-"SUPER+V" = "togglefloating"
-"SUPER+F" = "togglefullscreen"
-"SUPER+U" = "dwindle_toggle_current_split"
+"SUPER+V" =       "togglefloating"
+"SUPER+F" =       "togglefullscreen"
+"SUPER+U" =       "dwindle_toggle_current_split"
 "SUPER+SHIFT+U" = "switch_layout"
 
 # Screenshot
-"SUPER+P" = 'spawn_shell,grim -g "$(slurp)" - | wl-copy'
+"SUPER+P" =       'spawn_shell,grim -g "$(slurp)" - | wl-copy'
 "SUPER+SHIFT+P" = "spawn_shell,grim - | wl-copy"
 
 # Tags
@@ -161,6 +161,13 @@ tag_animation_direction = 1
 [mousebind.default]
 "SUPER+btn_left" = "moveresize,curmove"
 "SUPER+btn_right" = "moveresize,curresize"
+
+
+# Layer Rule
+[[rule.layer_rule]]
+layer_name = "selection"
+no_animation = 1
+no_blur = 1
 
 
 # Tag rules

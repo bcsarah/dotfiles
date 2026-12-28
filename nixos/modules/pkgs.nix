@@ -4,6 +4,7 @@
     nixpkgs.config.allowUnfree = true;
 
     # Services & Programs
+    security.pam.services.swaylock = {};
     programs.fish.enable = true;
     programs.neovim.enable = true;
     programs.steam.enable = true;
