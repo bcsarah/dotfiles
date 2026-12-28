@@ -157,6 +157,11 @@ tag_animation_direction = 1
 "XF86MonBrightnessUp" = "spawn,brightnessctl -e4 -n2 set 5%+"
 "XF86MonBrightnessDown" = "spawn,brightnessctl -e4 -n2 set 5%-"
 
+# Mouse
+[mousebind.default]
+"SUPER+btn_left" = "moveresize,curmove"
+"SUPER+btn_right" = "moveresize,curresize"
+
 
 # Tag rules
 [[rule.tag_rule]]
