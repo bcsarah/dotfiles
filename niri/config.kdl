@@ -160,7 +160,7 @@ window-rule {
 
 // Others
 hotkey-overlay {
-    //skip-at-startup
+    skip-at-startup
 }
 
 prefer-no-csd

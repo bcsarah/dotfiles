@@ -127,7 +127,7 @@ in
         fastfetch cmatrix asciiquarium cowsay cava
 
         # Coding
-        opencode python3 gcc gnumake
+        opencode python3 nodejs gcc gnumake
         lua-language-server pyright clang-tools vscode-langservers-extracted
 
         # GUI

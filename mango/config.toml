@@ -50,10 +50,11 @@ dwindle_vertical_split = 1
 dwindle_preserve_split = 1
 
 # Scroller
-scroller_default_proportion = 0.9
 scroller_focus_center = 0
 scroller_prefer_center = 0
 scroller_prefer_overspread = 1
+scroller_default_proportion = 0.5
+scroller_proportion_preset = [0.5, 0.75, 1.0]
 
 
 # Gaps & borders
@@ -103,19 +104,19 @@ tag_animation_direction = 1
 [bind.default]
 
 # Apps
-"SUPER+Return" = "spawn,foot"
-"SUPER+Q" = "killclient"
-"SUPER+R" = "spawn,rofi -show drun"
+"SUPER+Return"  = "spawn,foot"
+"SUPER+Q"       = "killclient"
+"SUPER+R"       = "spawn,rofi -show drun"
 "SUPER+SHIFT+R" = "spawn,rofi -show run"
 
-"SUPER+B" = "spawn,firefox"
-"SUPER+Z" = "spawn,pavucontrol"
-"SUPER+C" = "spawn,rofi -show calc"
+"SUPER+B"      = "spawn,firefox"
+"SUPER+Z"      = "spawn,pavucontrol"
+"SUPER+C"      = "spawn,rofi -show calc"
 "SUPER+period" = "spawn,rofi -show emoji"
 
 "SUPER+Escape" = "spawn_shell,$HOME/dotfiles/scripts/power"
-"SUPER+N" = "spawn_shell,$HOME/dotfiles/scripts/dev"
-"SUPER+O" = "spawn_shell,$HOME/dotfiles/scripts/notes"
+"SUPER+N"      = "spawn_shell,$HOME/dotfiles/scripts/dev"
+"SUPER+O"      = "spawn_shell,$HOME/dotfiles/scripts/notes"
 
 # Window Management
 "SUPER+H" = "focusdir,left"
@@ -129,13 +130,14 @@ tag_animation_direction = 1
 "SUPER+SHIFT+L" = "move_client,right"
 
 # Layouts
-"SUPER+V" =       "togglefloating"
-"SUPER+F" =       "togglefullscreen"
-"SUPER+U" =       "dwindle_toggle_current_split"
+"SUPER+V"       = "togglefloating"
+"SUPER+F"       = "togglefullscreen"
+"SUPER+U"       = "dwindle_toggle_current_split"
 "SUPER+SHIFT+U" = "switch_layout"
+"SUPER+D"       = "switch_proportion_preset"
 
 # Screenshot
-"SUPER+P" =       'spawn_shell,grim -g "$(slurp)" - | wl-copy'
+"SUPER+P"       = 'spawn_shell,grim -g "$(slurp)" - | wl-copy'
 "SUPER+SHIFT+P" = "spawn_shell,grim - | wl-copy"
 
 # Tags
@@ -150,16 +152,16 @@ tag_animation_direction = 1
 "SUPER+SHIFT+4" = "tag,4"
 
 # Multimedia
-"XF86AudioRaiseVolume" = "spawn,wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
-"XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-"XF86AudioMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-"XF86AudioMicMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-"XF86MonBrightnessUp" = "spawn,brightnessctl -e4 -n2 set 5%+"
+"XF86AudioRaiseVolume"  = "spawn,wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
+"XF86AudioLowerVolume"  = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+"XF86AudioMute"         = "spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+"XF86AudioMicMute"      = "spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+"XF86MonBrightnessUp"   = "spawn,brightnessctl -e4 -n2 set 5%+"
 "XF86MonBrightnessDown" = "spawn,brightnessctl -e4 -n2 set 5%-"
 
 # Mouse
 [mousebind.default]
-"SUPER+btn_left" = "moveresize,curmove"
+"SUPER+btn_left"  = "moveresize,curmove"
 "SUPER+btn_right" = "moveresize,curresize"
 
 
