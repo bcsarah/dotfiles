@@ -9,7 +9,7 @@
 }
 
 window#waybar {
-    background: #1c1c2c;
+    background: #1e1e2e;
     color: #cdd6f4;
 }
 
@@ -21,10 +21,10 @@ window#waybar {
 }
 
 #workspaces button {
-    padding: 0 4px;
+    padding: 0 12px;
     margin: 0 2px;
 
-    color: #9399b2;
+    color: #6c7086;
     border-radius: 6px;
 
     transition: all 0.2s ease;
@@ -41,7 +41,7 @@ window#waybar {
 
 #workspaces button:hover {
     color: #cba6f7;
-    background: #454052;
+    background: #313244;
     box-shadow: none;
 }
 
@@ -52,17 +52,43 @@ window#waybar {
     border-radius: 8px;
 }
 
+/* Audio */
+#pulseaudio {
+    padding: 0 10px;
+    color: #fab387;
+    border-radius: 8px;
+}
+
+#pulseaudio.muted {
+    color: #6c7086;
+}
+
+/* Network */
+/* Network */
+#network {
+    padding: 0 10px;
+    color: #a6e3a1;
+    border-radius: 8px;
+}
+
+#network.disconnected {
+    color: #f38ba8;
+}
+
 /* Battery */
 #battery {
     padding: 0 12px;
-    color: #cdd6f4;
+    color: #89b4fa;
     border-radius: 8px;
 }
 
 #battery.charging,
-#battery.plugged,
+#battery.plugged {
+    color: #94e2d5;
+}
+
 #battery.full {
-    color: #a6e3a1;
+    color: #89b4fa;
 }
 
 #battery.warning {

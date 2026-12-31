@@ -114,9 +114,10 @@ tag_animation_direction = 1
 "SUPER+C"      = "spawn,rofi -show calc"
 "SUPER+period" = "spawn,rofi -show emoji"
 
-"SUPER+Escape" = "spawn_shell,$HOME/dotfiles/scripts/power"
-"SUPER+N"      = "spawn_shell,$HOME/dotfiles/scripts/dev"
-"SUPER+O"      = "spawn_shell,$HOME/dotfiles/scripts/notes"
+"SUPER+Escape"       = "spawn_shell,$HOME/dotfiles/scripts/power"
+"SUPER+Shift+Escape" = "spawn_shell,$HOME/dotfiles/scripts/profile"
+"SUPER+N"            = "spawn_shell,$HOME/dotfiles/scripts/dev"
+"SUPER+O"            = "spawn_shell,$HOME/dotfiles/scripts/notes"
 
 # Window Management
 "SUPER+H" = "focusdir,left"

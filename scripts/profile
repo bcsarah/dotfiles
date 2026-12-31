@@ -1,0 +1,8 @@
+#!/bin/sh
+
+current=$(powerprofilesctl get)
+
+profile=$(printf "power-saver\nbalanced\nperformance" | rofi -dmenu -p "current: $current")
+[ -z "$profile" ] && exit 0
+
+powerprofilesctl set $profile
