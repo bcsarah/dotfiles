@@ -7,7 +7,6 @@ let
 
     configs = [
         "mango"
-        "niri"
         "foot"
         "waybar"
         "rofi"
@@ -136,8 +135,7 @@ in
         # WM
         foot dunst brightnessctl libnotify
         (rofi.override { plugins = [ rofi-emoji rofi-calc ]; })
-        swaylock-effects swayidle swaybg wlsunset waybar wl-clipboard grim slurp wf-recorder xwayland-satellite
-        noctalia
+        swaylock-effects swayidle swaybg wlsunset waybar wl-clipboard grim slurp wf-recorder
 
         # Themes
         (catppuccin-gtk.override { variant = "mocha"; accents = [ "mauve" ]; size = "standard"; })
