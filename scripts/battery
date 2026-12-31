@@ -1,0 +1,37 @@
+#!/bin/sh
+
+BATTERY="/sys/class/power_supply/BAT0"
+THRESHOLD=30
+INTERVAL=30
+
+notified=false
+
+while true; do
+    capacity=$(cat "$BATTERY/capacity")
+    status=$(cat "$BATTERY/status")
+
+    if [ "$status" = "Discharging" ] && [ "$capacity" -le "$THRESHOLD" ]; then
+        if [ "$notified" = false ]; then
+            notify-send -u critical "Bateria baixa" "Bateria em ${capacity}%. Plugue-a no carregador."
+
+            current=$(brightnessctl get)
+            max=$(brightnessctl max)
+            min=$((max * 10 / 100))
+            target=$((current - max * 25 / 100))
+
+            if [ "$target" -lt "$min" ]; then
+                brightnessctl set 10%
+            else
+                brightnessctl set 25%-
+            fi
+
+            powerprofilesctl set power-saver
+
+            notified=true
+        fi
+    else
+        notified=false
+    fi
+
+    sleep "$INTERVAL"
+done

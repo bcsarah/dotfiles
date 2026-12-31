@@ -1,5 +1,6 @@
 # Startup
 exec_once = [
+    "sh ~/dotfiles/scripts/battery",
     "swayidle -w lock 'pidof swaylock || swaylock' before-sleep 'loginctl lock-session' after-resume 'mmsg dispatch wakeup_monitor,eDP-1' timeout 900 'swaylock'",
     "swaybg -i ~/dotfiles/wpp.jpg",
     "wlsunset -t 3000 -T 3001",
