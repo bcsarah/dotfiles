@@ -16,7 +16,7 @@
     };
 
     # Kernel
-    boot.kernelPackages = pkgs.linuxPackages;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
 
     # Audio
     services.pipewire = {

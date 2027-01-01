@@ -2,9 +2,10 @@
 
 BATTERY="/sys/class/power_supply/BAT0"
 THRESHOLD=30
-INTERVAL=30
+INTERVAL=3
 
 notified=false
+original_brightness=""
 
 while true; do
     capacity=$(cat "$BATTERY/capacity")
@@ -12,12 +13,11 @@ while true; do
 
     if [ "$status" = "Discharging" ] && [ "$capacity" -le "$THRESHOLD" ]; then
         if [ "$notified" = false ]; then
-            notify-send -u critical "Bateria baixa" "Bateria em ${capacity}%. Plugue-a no carregador."
+            original_brightness=$(brightnessctl get)
 
-            current=$(brightnessctl get)
             max=$(brightnessctl max)
             min=$((max * 10 / 100))
-            target=$((current - max * 25 / 100))
+            target=$((original_brightness - max * 25 / 100))
 
             if [ "$target" -lt "$min" ]; then
                 brightnessctl set 10%
@@ -28,6 +28,18 @@ while true; do
             powerprofilesctl set power-saver
 
             notified=true
+
+            notify-send -u critical "Bateria baixa" "Bateria em ${capacity}%. Plugue-a no carregador." &
+        fi
+
+    elif [ "$status" = "Charging" ] || [ "$status" = "Full" ]; then
+        if [ "$notified" = true ]; then
+            brightnessctl set "$original_brightness"
+
+            notified=false
+            original_brightness=""
+
+            notify-send "Carregador conectado" "Brilho original restaurado." &
         fi
     else
         notified=false

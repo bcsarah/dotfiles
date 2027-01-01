@@ -1,4 +1,5 @@
-# Startup
+# Global
+[global]
 exec_once = [
     "sh ~/dotfiles/scripts/battery",
     "swayidle -w lock 'pidof swaylock || swaylock' before-sleep 'loginctl lock-session' after-resume 'mmsg dispatch wakeup_monitor,eDP-1' timeout 900 'swaylock'",
@@ -9,14 +10,6 @@ exec_once = [
     "syncthing --no-browser"
 ]
 
-
-# Environment
-[env]
-"WLR_NO_HARDWARE_CURSORS" = "1"
-
-
-# Global
-[global]
 tag_num = 4
 tag_gather = 0
 auto_reload_config = 1
@@ -38,10 +31,11 @@ trackpad_natural_scrolling = 1
 # Focus
 sloppy_focus = 1
 warp_cursor = 1
+cursor_open_warp = 1
 
 
 # Layout
-circle_layout = ["dwindle", "scroller"]
+circle_layout = ["scroller", "dwindle"]
 
 # Dwindle
 dwindle_split_ratio = 0.5
@@ -56,6 +50,8 @@ scroller_prefer_center = 0
 scroller_prefer_overspread = 1
 scroller_default_proportion = 0.5
 scroller_proportion_preset = [0.5, 0.75, 1.0]
+scroller_ignore_proportion_single = 0
+scroller_default_proportion_single = 1.0
 
 
 # Gaps & borders
@@ -86,10 +82,10 @@ layer_animations = 1
 animation_type_open = "zoom"
 animation_type_close = "fade"
 
-animation_duration_open = 180
-animation_duration_close = 150
-animation_duration_move = 180
-animation_duration_tag = 194
+animation_duration_open = 200
+animation_duration_close = 200
+animation_duration_move = 200
+animation_duration_tag = 200
 animation_duration_focus = 150
 
 animation_curve_open = [0.23, 1.0, 0.32, 1.0]
@@ -99,6 +95,11 @@ animation_curve_tag = [0.65, 0.05, 0.36, 1.0]
 animation_curve_focus = [0.15, 0.0, 0.1, 1.0]
 
 tag_animation_direction = 1
+
+
+# Environment
+[env]
+"WLR_NO_HARDWARE_CURSORS" = "1"
 
 
 # Binds
@@ -153,6 +154,10 @@ tag_animation_direction = 1
 "SUPER+SHIFT+3" = "tag,3"
 "SUPER+SHIFT+4" = "tag,4"
 
+# Overview
+"SUPER+Tab" = "toggleworkspaceoverview,scroll_all"
+#"SUPER+Shift+Tab" = "toggleworkspaceoverview,all"
+
 # Multimedia
 "XF86AudioRaiseVolume"  = "spawn,wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
 "XF86AudioLowerVolume"  = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
@@ -176,24 +181,8 @@ no_blur = 1
 
 # Tag rules
 [[rule.tag_rule]]
-id = 1
-layout_name = "dwindle"
-no_hide = 1
-
-[[rule.tag_rule]]
-id = 2
-layout_name = "dwindle"
-no_hide = 1
-
-[[rule.tag_rule]]
-id = 3
-layout_name = "dwindle"
-no_hide = 1
-
-[[rule.tag_rule]]
-id = 4
-layout_name = "dwindle"
-no_hide = 1
+id = "*"
+layout_name = "scroller"
 
 
 # Window Rules

@@ -10,13 +10,9 @@
     programs.steam.enable = true;
     programs.dconf.enable = true;
 
-
     # WM / DM
     services.displayManager.ly.enable = true;
     programs.mango.enable = true;
-
-    # Environment Packages
-    environment.systemPackages = with pkgs; [ ];
 
     # Fonts
     fonts.packages = with pkgs; [
