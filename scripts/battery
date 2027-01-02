@@ -2,17 +2,19 @@
 
 BATTERY="/sys/class/power_supply/BAT0"
 THRESHOLD=30
+CRITICAL_THRESHOLD=15
 INTERVAL=3
 
 notified=false
+dimmed_15=false
 original_brightness=""
 
 while true; do
     capacity=$(cat "$BATTERY/capacity")
     status=$(cat "$BATTERY/status")
 
-    if [ "$status" = "Discharging" ] && [ "$capacity" -le "$THRESHOLD" ]; then
-        if [ "$notified" = false ]; then
+    if [ "$status" = "Discharging" ]; then
+        if [ "$capacity" -le "$THRESHOLD" ] && [ "$notified" = false ]; then
             original_brightness=$(brightnessctl get)
 
             max=$(brightnessctl max)
@@ -20,11 +22,10 @@ while true; do
             target=$((original_brightness - max * 25 / 100))
 
             if [ "$target" -lt "$min" ]; then
-                brightnessctl set 10%
-            else
-                brightnessctl set 25%-
+                target=$min
             fi
 
+            brightnessctl set "$target"
             powerprofilesctl set power-saver
 
             notified=true
@@ -32,17 +33,35 @@ while true; do
             notify-send -u critical "Bateria baixa" "Bateria em ${capacity}%. Plugue-a no carregador." &
         fi
 
+        if [ "$capacity" -le "$CRITICAL_THRESHOLD" ] && \
+           [ "$notified" = true ] && \
+           [ "$dimmed_15" = false ]; then
+
+            max=$(brightnessctl max)
+            min=$((max * 10 / 100))
+            target=$((original_brightness - max * 40 / 100))
+
+            if [ "$target" -lt "$min" ]; then
+                target=$min
+            fi
+
+            brightnessctl set "$target"
+
+            dimmed_15=true
+
+            notify-send -u critical "Bateria crítica" "Bateria em ${capacity}%. Brilho reduzido novamente." &
+        fi
+
     elif [ "$status" = "Charging" ] || [ "$status" = "Full" ]; then
         if [ "$notified" = true ]; then
             brightnessctl set "$original_brightness"
 
             notified=false
+            dimmed_15=false
             original_brightness=""
 
             notify-send "Carregador conectado" "Brilho original restaurado." &
         fi
-    else
-        notified=false
     fi
 
     sleep "$INTERVAL"
