@@ -182,7 +182,7 @@ no_blur = 1
 # Tag rules
 [[rule.tag_rule]]
 id = "*"
-layout_name = "scroller"
+layout_name = "dwindle"
 
 
 # Window Rules
@@ -196,6 +196,10 @@ tags = "2"
 
 [[rule.window_rule]]
 app_id = "steam"
+tags = "3"
+
+[[rule.window_rule]]
+app_id = "osu!"
 tags = "3"
 
 [[rule.window_rule]]

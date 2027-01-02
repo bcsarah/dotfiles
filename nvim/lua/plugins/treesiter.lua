@@ -1,15 +1,25 @@
 return {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master",
+    branch = "main",
     build = ":TSUpdate",
+    lazy = false,
 
     config = function()
-        local configs = require("nvim-treesitter.configs")
+        require("nvim-treesitter").setup()
 
-        configs.setup({
-            highlight = { enable = true },
-            indent = { enable = true },
-            ensure_installed = {
+        require("nvim-treesitter").install({
+            "markdown",
+            "markdown_inline",
+            "lua",
+            "nix",
+            "c",
+            "html",
+            "css",
+            "javascript",
+        })
+
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = {
                 "markdown",
                 "lua",
                 "nix",
@@ -18,7 +28,15 @@ return {
                 "css",
                 "javascript",
             },
-            auto_install = false
+
+            callback = function()
+                -- Syntax highlighting
+                vim.treesitter.start()
+
+                -- Indentation
+                vim.bo.indentexpr =
+                    "v:lua.require'nvim-treesitter'.indentexpr()"
+            end,
         })
-    end
+    end,
 }

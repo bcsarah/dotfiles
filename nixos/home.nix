@@ -119,7 +119,7 @@ in
 
     home.packages = with pkgs; [
         # CLI
-        wget bat eza fzf ripgrep ncdu zip unzip
+        wget bat eza fzf ripgrep ncdu zip unzip jq tree-sitter
         
         # Tools
         tmux btop yazi lazygit bluetui syncthing
@@ -130,7 +130,7 @@ in
         lua-language-server pyright clang-tools vscode-langservers-extracted
 
         # GUI
-        firefox pavucontrol mpv imv
+        firefox pavucontrol mpv imv osu-lazer-bin #localsend
 
         # WM
         foot dunst brightnessctl libnotify
