@@ -29,13 +29,17 @@ return {
                 "javascript",
             },
 
-            callback = function()
+            callback = function(args)
                 -- Syntax highlighting
                 vim.treesitter.start()
 
                 -- Indentation
-                vim.bo.indentexpr =
-                    "v:lua.require'nvim-treesitter'.indentexpr()"
+                if args.match == "html" then
+                    vim.cmd("runtime! indent/html.vim")
+                else
+                    vim.bo.indentexpr =
+                        "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
             end,
         })
     end,
